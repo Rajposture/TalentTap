@@ -45,6 +45,56 @@ const features = tableFeatures({
   columnSizingFeature,
 });
 
+function HeaderSelectCell({ orderedIds }: { orderedIds: readonly string[] }) {
+  const selectedIds = useUiStore((s) => s.selectedIds);
+  const setSelectedIds = useUiStore((s) => s.setSelectedIds);
+  const selectedSet = new Set(selectedIds);
+  const allSelected = orderedIds.length > 0 && orderedIds.every((id) => selectedSet.has(id));
+  const someSelected = !allSelected && orderedIds.some((id) => selectedSet.has(id));
+
+  return (
+    <div className="flex items-center justify-center">
+      <TactileCheckbox
+        checked={allSelected ? true : someSelected ? 'indeterminate' : false}
+        onCheckedChange={() => {
+          if (allSelected) {
+            setSelectedIds([]);
+          } else {
+            setSelectedIds([...orderedIds], orderedIds[orderedIds.length - 1] ?? null);
+          }
+        }}
+        aria-label="Select all visible candidates"
+      />
+    </div>
+  );
+}
+
+function RowSelectCell({
+  applicationId,
+  fullName,
+  orderedIds,
+}: {
+  applicationId: string;
+  fullName: string;
+  orderedIds: readonly string[];
+}) {
+  const isChecked = useUiStore((s) => s.selectedIds.includes(applicationId));
+  const toggleRowSelection = useUiStore((s) => s.toggleRowSelection);
+
+  return (
+    <div className="flex items-center justify-center">
+      <TactileCheckbox
+        checked={isChecked}
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleRowSelection(applicationId, e.shiftKey, orderedIds);
+        }}
+        aria-label={`Select ${fullName}`}
+      />
+    </div>
+  );
+}
+
 export interface ApplicantsTableProps {
   items: EnrichedApplication[];
   openApplicationId: string | null;
@@ -77,7 +127,6 @@ export function ApplicantsTable({
   const hideSensitiveDetails = useUiStore((s) => s.hideSensitiveDetails);
   const selectedIds = useUiStore((s) => s.selectedIds);
   const toggleRowSelection = useUiStore((s) => s.toggleRowSelection);
-  const setSelectedIds = useUiStore((s) => s.setSelectedIds);
   const focusedRowIndex = useUiStore((s) => s.focusedRowIndex);
   const setFocusedRowIndex = useUiStore((s) => s.setFocusedRowIndex);
   const compareIds = useUiStore((s) => s.compareIds);
@@ -86,10 +135,6 @@ export function ApplicantsTable({
   const orderedIds = useMemo(() => items.map((i) => i.application.id), [items]);
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
   const compareSet = useMemo(() => new Set(compareIds), [compareIds]);
-
-  const allSelected =
-    items.length > 0 && items.every((item) => selectedSet.has(item.application.id));
-  const someSelected = !allSelected && items.some((item) => selectedSet.has(item.application.id));
 
   const renderSortHeader = useCallback(
     (label: string, field: SortField) => {
@@ -127,37 +172,14 @@ export function ApplicantsTable({
         id: 'select',
         size: 36,
         enableHiding: false,
-        header: () => (
-          <div className="flex items-center justify-center">
-            <TactileCheckbox
-              checked={allSelected ? true : someSelected ? 'indeterminate' : false}
-              onCheckedChange={() => {
-                if (allSelected) {
-                  setSelectedIds([]);
-                } else {
-                  setSelectedIds(orderedIds, orderedIds[orderedIds.length - 1] ?? null);
-                }
-              }}
-              aria-label="Select all visible candidates"
-            />
-          </div>
+        header: () => <HeaderSelectCell orderedIds={orderedIds} />,
+        cell: ({ row }) => (
+          <RowSelectCell
+            applicationId={row.original.application.id}
+            fullName={row.original.candidate.fullName}
+            orderedIds={orderedIds}
+          />
         ),
-        cell: ({ row }) => {
-          const id = row.original.application.id;
-          const isChecked = selectedSet.has(id);
-          return (
-            <div className="flex items-center justify-center">
-              <TactileCheckbox
-                checked={isChecked}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleRowSelection(id, e.shiftKey, orderedIds);
-                }}
-                aria-label={`Select ${row.original.candidate.fullName}`}
-              />
-            </div>
-          );
-        },
       },
       {
         id: 'name',
@@ -414,14 +436,9 @@ export function ApplicantsTable({
       },
     ],
     [
-      allSelected,
-      someSelected,
-      selectedSet,
       compareSet,
       orderedIds,
       hideSensitiveDetails,
-      setSelectedIds,
-      toggleRowSelection,
       toggleCompareId,
       onOpenCandidate,
       onShortlist,

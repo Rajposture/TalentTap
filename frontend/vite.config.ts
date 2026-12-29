@@ -20,5 +20,33 @@ export default defineConfig({
   build: {
     target: 'es2023',
     sourcemap: false,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|react-router)/,
+              priority: 20,
+            },
+            {
+              name: 'motion-ui',
+              test: /node_modules[\\/](motion|radix-ui|lucide-react|cmdk|sonner)/,
+              priority: 15,
+            },
+            {
+              name: 'tanstack-data',
+              test: /node_modules[\\/](@tanstack|zustand|zod|react-hook-form|@hookform)/,
+              priority: 12,
+            },
+            {
+              name: 'charts-dnd',
+              test: /node_modules[\\/](recharts|@dnd-kit|papaparse)/,
+              priority: 10,
+            },
+          ],
+        },
+      },
+    },
   },
 });
