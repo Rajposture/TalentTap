@@ -68,7 +68,8 @@ function SegmentBar({
           <div className="mt-0.5 text-ink-secondary">{segment.item.role}</div>
           <div className="mt-1 flex items-center justify-between gap-3 border-t border-border/70 pt-1 text-[11px] tabular-nums text-ink-secondary">
             <span>
-              {formatMonthLabel(segment.item.startMonth)} – {formatMonthLabel(segment.item.endMonth)}
+              {formatMonthLabel(segment.item.startMonth)} –{' '}
+              {formatMonthLabel(segment.item.endMonth)}
             </span>
             <span className="font-medium text-ink">{segment.durationText}</span>
           </div>
@@ -115,14 +116,13 @@ export function CareerTimeline({
   return (
     <div className={cn('flex flex-col gap-1', className)}>
       <RadixTooltip.Provider delayDuration={120}>
-        <div
-          role="group"
-          aria-label="Career tenure timeline"
+        <fieldset
           className={cn(
-            'flex w-full items-center gap-[3px]',
+            'm-0 flex w-full items-center gap-[3px] border-0 p-0',
             isExpanded ? 'min-w-[180px]' : 'min-w-[116px] max-w-[168px]'
           )}
         >
+          <legend className="sr-only">Career tenure timeline</legend>
           {summary.segments.map((segment) => (
             <SegmentBar
               key={segment.item.id}
@@ -132,14 +132,12 @@ export function CareerTimeline({
               onSelect={setActiveSegmentId}
             />
           ))}
-        </div>
+        </fieldset>
       </RadixTooltip.Provider>
 
       <div className="flex items-center justify-between gap-2 text-[11px] leading-tight text-ink-secondary tabular-nums">
         <span className="truncate">{summary.shortLabel}</span>
-        {isExpanded ? (
-          <span className="shrink-0 text-ink-muted">Oldest → Current</span>
-        ) : null}
+        {isExpanded ? <span className="shrink-0 text-ink-muted">Oldest → Current</span> : null}
       </div>
 
       {isExpanded && activeSegment ? (

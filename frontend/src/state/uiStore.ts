@@ -96,8 +96,7 @@ export const useUiStore = create<UiPreferencesState>()(
 
       resetColumns: () => set({ visibleColumns: { ...DEFAULT_VISIBLE_COLUMNS } }),
 
-      setSelectedIds: (selectedIds, lastId = null) =>
-        set({ selectedIds, lastSelectedId: lastId }),
+      setSelectedIds: (selectedIds, lastId = null) => set({ selectedIds, lastSelectedId: lastId }),
 
       toggleRowSelection: (id, shiftKey, orderedIds) => {
         const { selectedIds, lastSelectedId } = get();

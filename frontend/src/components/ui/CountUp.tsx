@@ -1,5 +1,5 @@
 import { useMotionValueEvent, useReducedMotion, useSpring } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface CountUpProps {
@@ -10,20 +10,22 @@ export interface CountUpProps {
 
 /**
  * Smooth tabular numeric counter adapted from React Bits CountUp concept.
- * Uses an interruptible spring so rapid filter/decision updates never queue or lag,
- * and snaps immediately when reduced motion is preferred.
+ * Snaps immediately on initial hydration (no gratuitous 0->N animation on load),
+ * and springs smoothly ONLY when counts change in response to user actions.
  */
 export function CountUp({ value, className, suffix = '' }: CountUpProps) {
   const prefersReducedMotion = useReducedMotion();
+  const hasHydratedRef = useRef(value > 0);
   const spring = useSpring(value, {
-    stiffness: 420,
-    damping: 36,
-    mass: 0.7,
+    stiffness: 460,
+    damping: 38,
+    mass: 0.65,
   });
   const [displayed, setDisplayed] = useState(value);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || (!hasHydratedRef.current && value > 0)) {
+      hasHydratedRef.current = value > 0;
       spring.jump(value);
       setDisplayed(value);
       return;

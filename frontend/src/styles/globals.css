@@ -18,12 +18,10 @@
     color: var(--color-ink);
   }
 
-  /* Tabular numerals for counts, experience, CTC, dates */
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Accessible, consistent focus ring across every interactive control */
   :focus-visible {
     outline: 2px solid var(--focus-ring-color);
     outline-offset: 2px;
@@ -42,8 +40,8 @@
 
 /* ============================================================
    Layer 2: Liquid Glass Surface (Chrome & Floating Controls)
-   CSS backdrop-filter first, frosted fallback, optional SVG
-   refraction rim, and full reduced-transparency override.
+   CSS backdrop-filter first, frosted fallback, and full
+   reduced-transparency / high-contrast overrides via tokens.
    ============================================================ */
 .glass-surface {
   background-color: rgba(255, 255, 255, 0.96);
@@ -67,7 +65,6 @@
   }
 }
 
-/* Subtle top specular sheen for liquid glass chrome */
 .glass-rim {
   position: relative;
 }
@@ -87,7 +84,6 @@
   opacity: 0.85;
 }
 
-/* Edge fade underneath floating glass headers */
 .glass-scroll-fade {
   mask-image: linear-gradient(to bottom, transparent 0%, black 14px, black 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14px, black 100%);
@@ -115,21 +111,21 @@
 }
 
 .tactile-control:hover:not(:disabled) {
-  background-color: #FAFBFD;
-  border-color: #9FB0C7;
+  background-color: #fafbfd;
+  border-color: #9fb0c7;
 }
 
 .tactile-control:active:not(:disabled),
 .tactile-control[data-pressed="true"] {
-  background-color: #F1F5FA;
+  background-color: #f1f5fa;
   box-shadow: var(--shadow-tactile-pressed);
   transform: translateY(0.5px);
 }
 
 .tactile-control-primary {
   background-color: var(--color-primary);
-  color: #FFFFFF;
-  border: 1px solid #1E40AF;
+  color: #ffffff;
+  border: 1px solid #1e40af;
   box-shadow:
     0 1px 2px rgba(29, 78, 216, 0.28),
     0 3px 8px -2px rgba(29, 78, 216, 0.34),
@@ -151,15 +147,23 @@
 
 /* ============================================================
    Accessibility Overrides: Reduced Transparency, High Contrast,
-   and Reduced Motion
+   and Reduced Motion (clean cascade, zero !important)
    ============================================================ */
 @media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-bg: #ffffff;
+    --glass-bg-strong: #ffffff;
+    --glass-border: #b8c4d4;
+    --glass-blur: 0px;
+    --glass-saturate: 100%;
+  }
+
   .glass-surface,
   .glass-surface-strong {
-    background-color: var(--color-surface) !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    border-color: var(--color-border-strong) !important;
+    background-color: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: var(--color-border-strong);
   }
 
   .glass-rim::before {
@@ -167,12 +171,20 @@
   }
 }
 
+[data-reduced-transparency="true"] {
+  --glass-bg: #ffffff;
+  --glass-bg-strong: #ffffff;
+  --glass-border: #b8c4d4;
+  --glass-blur: 0px;
+  --glass-saturate: 100%;
+}
+
 [data-reduced-transparency="true"] .glass-surface,
 [data-reduced-transparency="true"] .glass-surface-strong {
-  background-color: var(--color-surface) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  border-color: var(--color-border-strong) !important;
+  background-color: var(--color-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: var(--color-border-strong);
 }
 
 [data-reduced-transparency="true"] .glass-rim::before {
@@ -181,42 +193,38 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --color-border: #64748B;
-    --color-border-strong: #334155;
-    --color-ink-secondary: #1E293B;
+    --color-border: #475569;
+    --color-border-strong: #1e293b;
+    --color-ink-secondary: #1e293b;
     --color-ink-muted: #334155;
-    --glass-bg: #FFFFFF;
-    --glass-bg-strong: #FFFFFF;
+    --glass-bg: #ffffff;
+    --glass-bg-strong: #ffffff;
+    --glass-border: #1e293b;
   }
 
   .glass-surface,
   .glass-surface-strong {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
 [data-high-contrast="true"] {
-  --color-border: #64748B;
-  --color-border-strong: #1E293B;
-  --color-ink-secondary: #1E293B;
+  --color-border: #475569;
+  --color-border-strong: #1e293b;
+  --color-ink-secondary: #1e293b;
   --color-ink-muted: #334155;
-  --glass-bg: #FFFFFF;
-  --glass-bg-strong: #FFFFFF;
+  --glass-bg: #ffffff;
+  --glass-bg-strong: #ffffff;
+  --glass-border: #1e293b;
 }
 
 [data-high-contrast="true"] .glass-surface,
 [data-high-contrast="true"] .glass-surface-strong {
-  background-color: #FFFFFF !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  border-color: #1E293B !important;
-}
-
-[data-high-contrast="true"] .tactile-control,
-[data-high-contrast="true"] .tactile-track,
-[data-high-contrast="true"] .surface-content {
-  border-color: #1E293B !important;
+  background-color: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: #1e293b;
 }
 
 /* ============================================================
@@ -232,20 +240,20 @@
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
+    scroll-behavior: auto;
   }
 
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
-    animation: none !important;
+    animation: none;
   }
 }
 
 /* Subtle custom scrollbars for tables and drawers */
 .thin-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #CBD5E1 transparent;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 .thin-scrollbar::-webkit-scrollbar {
@@ -258,12 +266,12 @@
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #CBD5E1;
+  background-color: #cbd5e1;
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #94A3B8;
+  background-color: #94a3b8;
 }

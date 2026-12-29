@@ -214,28 +214,16 @@ export function filterAndSortApplications(
     if (criteria.status !== 'all' && item.application.status !== criteria.status) {
       return false;
     }
-    if (
-      criteria.locations.length > 0 &&
-      !criteria.locations.includes(item.candidate.location)
-    ) {
+    if (criteria.locations.length > 0 && !criteria.locations.includes(item.candidate.location)) {
       return false;
     }
-    if (
-      criteria.sources.length > 0 &&
-      !criteria.sources.includes(item.application.source)
-    ) {
+    if (criteria.sources.length > 0 && !criteria.sources.includes(item.application.source)) {
       return false;
     }
-    if (
-      criteria.minExp !== null &&
-      item.candidate.totalExperienceYears < criteria.minExp
-    ) {
+    if (criteria.minExp !== null && item.candidate.totalExperienceYears < criteria.minExp) {
       return false;
     }
-    if (
-      criteria.maxExp !== null &&
-      item.candidate.totalExperienceYears > criteria.maxExp
-    ) {
+    if (criteria.maxExp !== null && item.candidate.totalExperienceYears > criteria.maxExp) {
       return false;
     }
     if (
@@ -288,7 +276,6 @@ export function filterAndSortApplications(
       case 'status':
         cmp = STATUS_SORT_RANK[a.application.status] - STATUS_SORT_RANK[b.application.status];
         break;
-      case 'appliedAt':
       default:
         cmp = a.application.appliedAt.localeCompare(b.application.appliedAt);
         break;
@@ -390,8 +377,7 @@ export function computeInsights(
   sources: SourceDatum[];
   stageTime: StageTimeDatum[];
 } {
-  const scoped =
-    jobId === 'all' ? items : items.filter((item) => item.application.jobId === jobId);
+  const scoped = jobId === 'all' ? items : items.filter((item) => item.application.jobId === jobId);
   const total = scoped.length;
   const now = parseISO(referenceNowIso);
 

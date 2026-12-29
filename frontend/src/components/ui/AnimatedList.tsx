@@ -14,8 +14,8 @@ export interface AnimatedListItemProps {
 }
 
 /**
- * Calm staggered list container adapted from React Bits AnimatedList concept.
- * Springs are crisp, subtle, and immediately disabled under prefers-reduced-motion.
+ * Subtle, high-contrast list entrance adapted from React Bits AnimatedList concept.
+ * Keeps cards legible immediately (no washed-out 0-opacity lag) and respects reduced motion.
  */
 export function AnimatedList({ children, className }: AnimatedListProps) {
   return <div className={cn('flex flex-col', className)}>{children}</div>;
@@ -30,13 +30,13 @@ export function AnimatedListItem({ children, index, className }: AnimatedListIte
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 6 }}
+      initial={{ opacity: 0.92, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
         type: 'spring',
-        stiffness: 500,
-        damping: 38,
-        delay: Math.min(index * 0.025, 0.15),
+        stiffness: 560,
+        damping: 40,
+        delay: Math.min(index * 0.012, 0.06),
       }}
       className={className}
     >

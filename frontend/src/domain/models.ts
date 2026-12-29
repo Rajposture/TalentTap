@@ -1,19 +1,9 @@
-export type ApplicationStatus =
-  | 'new'
-  | 'shortlisted'
-  | 'on_hold'
-  | 'scheduled'
-  | 'rejected';
+export type ApplicationStatus = 'new' | 'shortlisted' | 'on_hold' | 'scheduled' | 'rejected';
 
 export type PipelineTab = 'all' | ApplicationStatus;
 
 export type ApplicationSource =
-  | 'TimeTappers Referral'
-  | 'Direct'
-  | 'LinkedIn'
-  | 'Live Session'
-  | 'Profile Review'
-  | 'CSV Import';
+  'TimeTappers Referral' | 'Direct' | 'LinkedIn' | 'Live Session' | 'Profile Review' | 'CSV Import';
 
 export type InterviewMode = 'Google Meet' | 'Zoom' | 'Phone' | 'In person';
 
@@ -123,11 +113,7 @@ export interface Note {
 }
 
 export type ActivityType =
-  | 'applied'
-  | 'status_changed'
-  | 'interview_scheduled'
-  | 'note_saved'
-  | 'imported';
+  'applied' | 'status_changed' | 'interview_scheduled' | 'note_saved' | 'imported';
 
 export interface Activity {
   id: string;
@@ -157,12 +143,7 @@ export interface SavedView {
 }
 
 export type SortField =
-  | 'appliedAt'
-  | 'fullName'
-  | 'experience'
-  | 'currentCtc'
-  | 'averageTenure'
-  | 'status';
+  'appliedAt' | 'fullName' | 'experience' | 'currentCtc' | 'averageTenure' | 'status';
 
 export type SortDirection = 'asc' | 'desc';
 

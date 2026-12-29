@@ -3,8 +3,8 @@ import {
   type Application,
   type Interview,
   type Note,
-  STATUS_META,
   type SavedView,
+  STATUS_META,
   type WorkspaceDataset,
 } from '@/domain/models';
 import {
@@ -87,8 +87,7 @@ export class LocalStorageRepository implements RecruiterRepository {
       this.storageUnavailable = false;
     } catch (error) {
       const isQuota =
-        error instanceof DOMException &&
-        (error.name === 'QuotaExceededError' || error.code === 22);
+        error instanceof DOMException && (error.name === 'QuotaExceededError' || error.code === 22);
       throw new RepositoryError(
         isQuota ? 'STORAGE_QUOTA' : 'STORAGE_UNAVAILABLE',
         isQuota
@@ -110,9 +109,7 @@ export class LocalStorageRepository implements RecruiterRepository {
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 
-  async updateApplicationStatus(
-    payload: StatusTransitionPayload
-  ): Promise<StatusTransitionResult> {
+  async updateApplicationStatus(payload: StatusTransitionPayload): Promise<StatusTransitionResult> {
     const dataset = this.readDataset();
     const index = dataset.applications.findIndex((a) => a.id === payload.applicationId);
     if (index === -1) {
@@ -132,8 +129,7 @@ export class LocalStorageRepository implements RecruiterRepository {
       status: payload.toStatus,
       stageChangedAt: nowIso,
       followUpDate: payload.toStatus === 'on_hold' ? payload.followUpDate || undefined : undefined,
-      rejectionReason:
-        payload.toStatus === 'rejected' ? payload.rejectionReason : undefined,
+      rejectionReason: payload.toStatus === 'rejected' ? payload.rejectionReason : undefined,
       rejectionNote:
         payload.toStatus === 'rejected' ? payload.rejectionNote || undefined : undefined,
     };
@@ -182,9 +178,9 @@ export class LocalStorageRepository implements RecruiterRepository {
         ...app,
         status: payload.toStatus,
         stageChangedAt: nowIso,
-        followUpDate: payload.toStatus === 'on_hold' ? payload.followUpDate || undefined : undefined,
-        rejectionReason:
-          payload.toStatus === 'rejected' ? payload.rejectionReason : undefined,
+        followUpDate:
+          payload.toStatus === 'on_hold' ? payload.followUpDate || undefined : undefined,
+        rejectionReason: payload.toStatus === 'rejected' ? payload.rejectionReason : undefined,
         rejectionNote:
           payload.toStatus === 'rejected' ? payload.rejectionNote || undefined : undefined,
       };
@@ -292,13 +288,20 @@ export class LocalStorageRepository implements RecruiterRepository {
     return { previousApplication, updatedApplication, interview, activity };
   }
 
-  async saveNote(applicationId: string, content: string, author = 'Priya Subramanian'): Promise<Note> {
+  async saveNote(
+    applicationId: string,
+    content: string,
+    author = 'Priya Subramanian'
+  ): Promise<Note> {
     const dataset = this.readDataset();
     const nowIso = new Date().toISOString();
     const existingIndex = dataset.notes.findIndex((n) => n.applicationId === applicationId);
 
     const note: Note = {
-      id: existingIndex >= 0 ? (dataset.notes[existingIndex]?.id ?? createId('note')) : createId('note'),
+      id:
+        existingIndex >= 0
+          ? (dataset.notes[existingIndex]?.id ?? createId('note'))
+          : createId('note'),
       applicationId,
       content,
       updatedAt: nowIso,

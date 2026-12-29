@@ -48,10 +48,7 @@ export class HttpRepository implements RecruiterRepository {
       } catch {
         // Use HTTP status fallback
       }
-      throw new RepositoryError(
-        response.status === 404 ? 'NOT_FOUND' : 'NETWORK',
-        message
-      );
+      throw new RepositoryError(response.status === 404 ? 'NOT_FOUND' : 'NETWORK', message);
     }
 
     if (response.status === 204) {
@@ -65,7 +62,9 @@ export class HttpRepository implements RecruiterRepository {
   }
 
   getActivities(applicationId: string): Promise<Activity[]> {
-    return this.request<Activity[]>(`/applications/${encodeURIComponent(applicationId)}/activities`);
+    return this.request<Activity[]>(
+      `/applications/${encodeURIComponent(applicationId)}/activities`
+    );
   }
 
   updateApplicationStatus(payload: StatusTransitionPayload): Promise<StatusTransitionResult> {

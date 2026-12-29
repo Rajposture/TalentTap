@@ -1,10 +1,5 @@
 import { z } from 'zod';
-import {
-  INTERVIEW_MODES,
-  INTERVIEW_ROUNDS,
-  REJECTION_REASONS,
-  TIMEZONES,
-} from './models';
+import { INTERVIEW_MODES, INTERVIEW_ROUNDS, REJECTION_REASONS, TIMEZONES } from './models';
 
 export const rejectDecisionSchema = z.object({
   reason: z.enum(REJECTION_REASONS, {

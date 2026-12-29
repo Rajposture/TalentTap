@@ -71,11 +71,7 @@ export interface ScheduleInterviewResult {
 export class RepositoryError extends Error {
   readonly code: 'STORAGE_UNAVAILABLE' | 'STORAGE_QUOTA' | 'NOT_FOUND' | 'CORRUPT_DATA' | 'NETWORK';
 
-  constructor(
-    code: RepositoryError['code'],
-    message: string,
-    options?: { cause?: unknown }
-  ) {
+  constructor(code: RepositoryError['code'], message: string, options?: { cause?: unknown }) {
     super(message, options);
     this.name = 'RepositoryError';
     this.code = code;

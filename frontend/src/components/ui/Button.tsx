@@ -20,8 +20,7 @@ const buttonVariants = cva(
           'bg-status-rejected-fg text-white border border-red-800 shadow-sm hover:bg-red-800 active:translate-y-[0.5px] transition-colors duration-100',
         shortlist:
           'bg-status-shortlisted-bg text-status-shortlisted-fg border border-status-shortlisted-border hover:bg-emerald-100/80 active:translate-y-[0.5px] transition-colors duration-100',
-        hold:
-          'bg-status-hold-bg text-status-hold-fg border border-status-hold-border hover:bg-amber-100/80 active:translate-y-[0.5px] transition-colors duration-100',
+        hold: 'bg-status-hold-bg text-status-hold-fg border border-status-hold-border hover:bg-amber-100/80 active:translate-y-[0.5px] transition-colors duration-100',
       },
       size: {
         xs: 'h-7 px-2 text-xs rounded-[6px]',
