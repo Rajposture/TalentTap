@@ -73,10 +73,10 @@ export function TactileCheckbox({
       onClick={onClick}
       aria-label={ariaLabel}
       className={cn(
-        'flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
         checked === true || checked === 'indeterminate'
           ? 'border-primary bg-primary text-white shadow-xs'
-          : 'border-border-strong bg-surface hover:border-primary/70',
+          : 'border-border-strong bg-white/80 hover:border-primary/70',
         className
       )}
     >
@@ -108,7 +108,7 @@ export function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          'glass-surface glass-surface-strong z-50 w-72 rounded-[14px] p-3 text-ink focus:outline-none',
+          'glass-surface glass-surface-strong glass-rim z-50 w-72 rounded-[18px] p-3.5 text-ink focus:outline-none',
           className
         )}
         {...props}
@@ -136,7 +136,7 @@ export function DropdownMenuContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          'glass-surface glass-surface-strong z-50 min-w-48 rounded-[12px] p-1.5 text-ink focus:outline-none',
+          'glass-surface glass-surface-strong glass-rim z-50 min-w-48 rounded-[16px] p-1.5 text-ink focus:outline-none',
           className
         )}
         {...props}
@@ -211,7 +211,7 @@ export function ContextMenuContent({
     <RadixContextMenu.Portal>
       <RadixContextMenu.Content
         className={cn(
-          'glass-surface glass-surface-strong z-50 min-w-48 rounded-[12px] p-1.5 text-ink focus:outline-none',
+          'glass-surface glass-surface-strong glass-rim z-50 min-w-48 rounded-[16px] p-1.5 text-ink focus:outline-none',
           className
         )}
         {...props}

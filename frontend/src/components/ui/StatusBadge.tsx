@@ -47,8 +47,8 @@ export function StatusBadge({ status, size = 'sm', className }: StatusBadgeProps
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-[6px] border font-medium whitespace-nowrap',
-        size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-[13px]',
+        'inline-flex items-center gap-1.5 rounded-full border font-medium whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-sm',
+        size === 'sm' ? 'px-2.5 py-0.5 text-xs' : 'px-3 py-1 text-[13px]',
         badge,
         className
       )}

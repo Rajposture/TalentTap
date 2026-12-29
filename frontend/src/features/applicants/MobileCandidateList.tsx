@@ -1,5 +1,5 @@
 import { AlertTriangle, CalendarClock, Check, MapPin, Pause, UserCheck, X } from 'lucide-react';
-import { motion, type PanInfo, useReducedMotion } from 'motion/react';
+import { motion, type PanInfo, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
 import { CareerTimeline } from '@/components/career/CareerTimeline';
 import { AnimatedList, AnimatedListItem } from '@/components/ui/AnimatedList';
 import { Button } from '@/components/ui/Button';
@@ -37,6 +37,9 @@ function SwipeableCandidateCard({
 }) {
   const prefersReducedMotion = useReducedMotion();
   const hideSensitiveDetails = useUiStore((s) => s.hideSensitiveDetails);
+  const dragX = useMotionValue(0);
+  const shortlistOpacity = useTransform(dragX, [0, 18, 72], [0, 0.35, 1]);
+  const holdOpacity = useTransform(dragX, [-72, -18, 0], [1, 0.35, 0]);
 
   const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     if (info.offset.x > 84) {
@@ -47,28 +50,35 @@ function SwipeableCandidateCard({
   };
 
   return (
-    <AnimatedListItem index={index} className="relative overflow-hidden rounded-[14px]">
-      {/* Swipe hint backdrop */}
+    <AnimatedListItem index={index} className="relative overflow-hidden rounded-[20px]">
+      {/* Swipe hint backdrop — invisible at rest so translucent crystal cards stay crisp */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-between rounded-[14px] px-4 text-xs font-semibold"
+        className="pointer-events-none absolute inset-0 flex items-center justify-between rounded-[20px] px-5 text-xs font-semibold"
       >
-        <div className="flex items-center gap-1.5 text-status-shortlisted-fg">
+        <motion.div
+          style={{ opacity: shortlistOpacity }}
+          className="flex items-center gap-1.5 text-status-shortlisted-fg"
+        >
           <Check className="h-4 w-4" />
           <span>Shortlist</span>
-        </div>
-        <div className="flex items-center gap-1.5 text-status-hold-fg">
+        </motion.div>
+        <motion.div
+          style={{ opacity: holdOpacity }}
+          className="flex items-center gap-1.5 text-status-hold-fg"
+        >
           <span>Hold</span>
           <Pause className="h-4 w-4" />
-        </div>
+        </motion.div>
       </div>
 
       <motion.article
+        style={{ x: dragX }}
         drag={prefersReducedMotion ? false : 'x'}
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.28}
         onDragEnd={handleDragEnd}
-        className="surface-content gold-spotlight relative rounded-[15px] p-3.5"
+        className="surface-content gold-spotlight relative rounded-[20px] p-4"
       >
         <button
           type="button"

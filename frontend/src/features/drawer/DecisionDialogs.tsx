@@ -82,7 +82,7 @@ export function HoldDialog({
           <input
             type="date"
             {...register('followUpDate')}
-            className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink focus:border-primary focus:outline-none"
+            className="crystal-well h-10 rounded-[12px] px-3.5 text-sm text-ink transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
           />
           {errors.followUpDate ? (
             <span className="text-xs text-status-rejected-fg">{errors.followUpDate.message}</span>
@@ -97,7 +97,7 @@ export function HoldDialog({
             rows={3}
             {...register('note')}
             placeholder="e.g. Waiting for hiring manager budget alignment in January."
-            className="rounded-[8px] border border-border-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none"
+            className="crystal-well rounded-[12px] px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
           />
           {errors.note ? (
             <span className="text-xs text-status-rejected-fg">{errors.note.message}</span>
@@ -186,7 +186,7 @@ export function RejectDialog({
             {REJECTION_REASONS.map((reason) => (
               <label
                 key={reason}
-                className="flex cursor-pointer items-center gap-2.5 rounded-[8px] border border-border bg-surface-subtle/60 px-3 py-2 text-[13px] text-ink transition-colors hover:border-border-strong hover:bg-surface-subtle has-[:checked]:border-primary has-[:checked]:bg-primary-soft/60"
+                className="crystal-well flex cursor-pointer items-center gap-2.5 rounded-[12px] px-3.5 py-2.5 text-[13px] text-ink transition-all hover:bg-white/80 has-[:checked]:border-primary has-[:checked]:bg-primary-soft/85"
               >
                 <input
                   type="radio"
@@ -213,7 +213,7 @@ export function RejectDialog({
             rows={2}
             {...register('note')}
             placeholder="Objective context helpful for future openings…"
-            className="rounded-[8px] border border-border-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none"
+            className="crystal-well rounded-[12px] px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
           />
           {errors.note ? (
             <span className="text-xs text-status-rejected-fg">{errors.note.message}</span>

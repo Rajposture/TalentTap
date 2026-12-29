@@ -34,7 +34,7 @@ export function App() {
             style={{ pointerEvents: 'auto', zIndex: 100 }}
             toastOptions={{
               className:
-                'pointer-events-auto max-w-[calc(100vw-24px)] border border-border bg-surface text-ink shadow-lg rounded-[12px]',
+                'glass-surface glass-surface-strong pointer-events-auto max-w-[calc(100vw-24px)] text-ink rounded-[16px]',
             }}
           />
         </QueryClientProvider>

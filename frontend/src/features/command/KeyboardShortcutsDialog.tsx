@@ -39,7 +39,7 @@ export function KeyboardShortcutsDialog() {
               {item.keys.map((key) => (
                 <kbd
                   key={key}
-                  className="rounded-[6px] border border-border-strong bg-surface-subtle px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink shadow-2xs"
+                  className="rounded-[8px] border border-white/85 bg-white/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-ink shadow-xs"
                 >
                   {key}
                 </kbd>

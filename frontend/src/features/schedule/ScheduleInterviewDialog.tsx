@@ -160,7 +160,7 @@ export function ScheduleInterviewDialog({
         {/* Honest non-sending notice */}
         <div
           role="note"
-          className="flex items-start gap-2.5 rounded-[10px] border border-primary-border bg-primary-soft px-3.5 py-2.5 text-xs text-primary"
+          className="flex items-start gap-2.5 rounded-[14px] border border-primary-border/90 bg-primary-soft/80 px-3.5 py-3 text-xs text-primary backdrop-blur-sm"
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div>
@@ -177,7 +177,7 @@ export function ScheduleInterviewDialog({
             <input
               type="date"
               {...register('date')}
-              className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink tabular-nums focus:border-primary focus:outline-none"
+              className="crystal-well h-10 rounded-[12px] px-3 text-sm text-ink tabular-nums transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
             />
             {errors.date ? (
               <span className="text-xs text-status-rejected-fg">{errors.date.message}</span>
@@ -189,7 +189,7 @@ export function ScheduleInterviewDialog({
             <input
               type="time"
               {...register('time')}
-              className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink tabular-nums focus:border-primary focus:outline-none"
+              className="crystal-well h-10 rounded-[12px] px-3 text-sm text-ink tabular-nums transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
             />
             {errors.time ? (
               <span className="text-xs text-status-rejected-fg">{errors.time.message}</span>
@@ -200,7 +200,7 @@ export function ScheduleInterviewDialog({
             <span className="text-xs font-semibold text-ink">Duration</span>
             <select
               {...register('durationMinutes', { valueAsNumber: true })}
-              className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink focus:border-primary focus:outline-none"
+              className="crystal-well h-10 rounded-[12px] px-3 text-sm text-ink transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
             >
               <option value={30}>30 minutes</option>
               <option value={45}>45 minutes</option>
@@ -215,7 +215,7 @@ export function ScheduleInterviewDialog({
             <span className="text-xs font-semibold text-ink">Time zone</span>
             <select
               {...register('timezone')}
-              className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink focus:border-primary focus:outline-none"
+              className="crystal-well h-10 rounded-[12px] px-3 text-sm text-ink transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
             >
               {TIMEZONES.map((tz) => (
                 <option key={tz} value={tz}>
@@ -229,7 +229,7 @@ export function ScheduleInterviewDialog({
             <span className="text-xs font-semibold text-ink">Interviewer</span>
             <select
               {...register('interviewer')}
-              className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink focus:border-primary focus:outline-none"
+              className="crystal-well h-10 rounded-[12px] px-3 text-sm text-ink transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
             >
               {INTERVIEWERS.map((person) => (
                 <option key={person} value={person}>
@@ -244,7 +244,7 @@ export function ScheduleInterviewDialog({
         {clashes.length > 0 ? (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-[10px] border border-status-hold-border bg-status-hold-bg px-3.5 py-2.5 text-xs text-status-hold-fg"
+            className="flex items-start gap-2.5 rounded-[14px] border border-status-hold-border bg-status-hold-bg/85 px-3.5 py-3 text-xs text-status-hold-fg backdrop-blur-sm"
           >
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <div>
@@ -267,7 +267,7 @@ export function ScheduleInterviewDialog({
             <span className="text-xs font-semibold text-ink">Round</span>
             <select
               {...register('round')}
-              className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink focus:border-primary focus:outline-none"
+              className="crystal-well h-10 rounded-[12px] px-3 text-sm text-ink transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
             >
               {INTERVIEW_ROUNDS.map((r) => (
                 <option key={r} value={r}>
@@ -281,7 +281,7 @@ export function ScheduleInterviewDialog({
             <span className="text-xs font-semibold text-ink">Mode</span>
             <select
               {...register('mode')}
-              className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink focus:border-primary focus:outline-none"
+              className="crystal-well h-10 rounded-[12px] px-3 text-sm text-ink transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
             >
               {INTERVIEW_MODES.map((m) => (
                 <option key={m} value={m}>
@@ -300,7 +300,7 @@ export function ScheduleInterviewDialog({
             type="text"
             {...register('customNote')}
             placeholder="e.g. Please keep one recent UI project ready to walk through."
-            className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none"
+            className="crystal-well h-10 rounded-[12px] px-3.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
           />
         </label>
 
@@ -310,7 +310,7 @@ export function ScheduleInterviewDialog({
             <span className="font-semibold text-ink">Candidate message preview</span>
             <span className="text-ink-muted">Preview only</span>
           </div>
-          <div className="whitespace-pre-line rounded-[10px] border border-border bg-surface-subtle px-3.5 py-2.5 text-xs leading-relaxed text-ink">
+          <div className="crystal-well whitespace-pre-line rounded-[14px] px-4 py-3 text-xs leading-relaxed text-ink">
             {messagePreview}
           </div>
         </div>

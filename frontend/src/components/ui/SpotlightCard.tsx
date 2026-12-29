@@ -47,9 +47,7 @@ export function SpotlightCard({
       }}
       className={cn(
         'gold-spotlight',
-        tone === 'solid'
-          ? 'surface-content'
-          : 'border border-border bg-surface-subtle/85 shadow-2xs',
+        tone === 'solid' ? 'surface-content' : 'crystal-well',
         className
       )}
       {...rest}

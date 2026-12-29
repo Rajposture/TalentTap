@@ -155,7 +155,7 @@ export function CompareView({
             <SpotlightCard
               as="article"
               key={item.application.id}
-              className="flex flex-col justify-between gap-4 rounded-[16px] p-4"
+              className="flex flex-col justify-between gap-4 rounded-[22px] p-5"
             >
               <div className="flex flex-col gap-4">
                 {/* Header */}
@@ -270,10 +270,10 @@ export function CompareView({
                         <span
                           key={skill}
                           className={cn(
-                            'rounded-[5px] border px-2 py-0.5 text-[11px] font-medium',
+                            'rounded-full border px-2.5 py-0.5 text-[11px] font-medium shadow-2xs',
                             shared
-                              ? 'border-primary-border bg-primary-soft text-primary'
-                              : 'border-border bg-surface-subtle text-ink'
+                              ? 'border-primary-border bg-primary-soft/85 text-primary'
+                              : 'border-white/85 bg-white/65 text-ink'
                           )}
                         >
                           {skill}

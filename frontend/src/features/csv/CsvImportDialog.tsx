@@ -152,7 +152,7 @@ export function CsvImportDialog({
             <select
               value={targetJobId}
               onChange={(e) => setTargetJobId(e.target.value)}
-              className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink focus:border-primary focus:outline-none"
+              className="crystal-well h-10 rounded-[12px] px-3 text-sm text-ink transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
             >
               {jobs.map((job) => (
                 <option key={job.id} value={job.id}>
@@ -165,7 +165,7 @@ export function CsvImportDialog({
           <div className="flex flex-col gap-1.5">
             <span className="text-xs font-semibold text-ink">CSV file</span>
             <div className="flex flex-wrap items-center gap-2">
-              <label className="tactile-control inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[8px] px-3 text-xs font-medium text-ink">
+              <label className="tactile-control inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[12px] px-3.5 text-xs font-medium text-ink">
                 <FileSpreadsheet className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 <span>{fileName ? 'Choose another file' : 'Select CSV file'}</span>
                 <input
@@ -189,7 +189,7 @@ export function CsvImportDialog({
         {parseError ? (
           <div
             role="alert"
-            className="flex items-center gap-2 rounded-[10px] border border-status-rejected-border bg-status-rejected-bg px-3.5 py-2.5 text-xs text-status-rejected-fg"
+            className="flex items-center gap-2 rounded-[14px] border border-status-rejected-border bg-status-rejected-bg/85 px-3.5 py-2.5 text-xs text-status-rejected-fg backdrop-blur-sm"
           >
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{parseError}</span>
@@ -199,7 +199,7 @@ export function CsvImportDialog({
         {/* Column Mapping */}
         {headers.length > 0 ? (
           <>
-            <section className="rounded-[12px] border border-border bg-surface-subtle/60 p-3.5">
+            <section className="crystal-well rounded-[16px] p-4">
               <div className="mb-2.5 flex items-center justify-between">
                 <h3 className="text-xs font-semibold tracking-wide text-ink uppercase">
                   Column mapping ({fileName})
@@ -223,7 +223,7 @@ export function CsvImportDialog({
                       onChange={(e) =>
                         setMapping((prev) => ({ ...prev, [field.key]: e.target.value }))
                       }
-                      className="h-8 rounded-[7px] border border-border-strong bg-surface px-2 text-xs text-ink focus:border-primary focus:outline-none"
+                      className="h-8 rounded-[10px] border border-white/80 bg-white/75 px-2.5 text-xs text-ink focus:border-primary focus:bg-white/95 focus:outline-none"
                     >
                       <option value="">— Ignore —</option>
                       {headers.map((h) => (
@@ -252,16 +252,16 @@ export function CsvImportDialog({
                 ) : null}
               </div>
 
-              <div className="max-h-52 overflow-auto rounded-[10px] border border-border">
+              <div className="crystal-well max-h-52 overflow-auto rounded-[14px]">
                 <table className="w-full text-left text-xs">
-                  <thead className="sticky top-0 bg-surface-subtle text-ink-secondary">
-                    <tr className="border-b border-border">
+                  <thead className="sticky top-0 bg-[#EBF2FA]/90 text-ink-secondary backdrop-blur-sm">
+                    <tr className="border-b border-border/75">
                       <th className="px-3 py-2 font-semibold">Row</th>
                       <th className="px-3 py-2 font-semibold">Candidate</th>
                       <th className="px-3 py-2 font-semibold">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border/75 bg-surface">
+                  <tbody className="divide-y divide-border/60 bg-white/45">
                     {validated.map((row) => (
                       <tr key={row.rowIndex}>
                         <td className="px-3 py-2 tabular-nums text-ink-secondary">
@@ -281,11 +281,11 @@ export function CsvImportDialog({
                         </td>
                         <td className="px-3 py-2">
                           {row.valid ? (
-                            <span className="rounded-[5px] bg-status-shortlisted-bg px-1.5 py-0.5 text-[11px] font-medium text-status-shortlisted-fg">
+                            <span className="rounded-full bg-status-shortlisted-bg px-2 py-0.5 text-[11px] font-medium text-status-shortlisted-fg">
                               Valid
                             </span>
                           ) : (
-                            <span className="rounded-[5px] bg-status-rejected-bg px-1.5 py-0.5 text-[11px] font-medium text-status-rejected-fg">
+                            <span className="rounded-full bg-status-rejected-bg px-2 py-0.5 text-[11px] font-medium text-status-rejected-fg">
                               Invalid
                             </span>
                           )}
@@ -298,7 +298,7 @@ export function CsvImportDialog({
             </section>
           </>
         ) : (
-          <div className="rounded-[12px] border border-dashed border-border-strong bg-surface-subtle/50 px-6 py-8 text-center text-xs text-ink-secondary">
+          <div className="crystal-well rounded-[18px] border-dashed px-6 py-9 text-center text-xs text-ink-secondary">
             Choose a CSV file from your computer or click{' '}
             <span className="font-semibold text-ink">Load sample CSV</span> to test column mapping
             and row validation immediately.

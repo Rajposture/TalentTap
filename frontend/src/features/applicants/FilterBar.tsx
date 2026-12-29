@@ -140,7 +140,7 @@ function FilterControlsBody({
                 const raw = e.target.value;
                 onExperienceChange(raw === '' ? null : Number(raw), filters.maxExp);
               }}
-              className="h-8 rounded-[8px] border border-border-strong bg-surface px-2.5 text-xs text-ink tabular-nums"
+              className="crystal-well h-8 rounded-[10px] px-2.5 text-xs text-ink tabular-nums focus:border-primary focus:bg-white/95 focus:outline-none"
             />
           </label>
           <label className="flex flex-col gap-1 text-[11px] text-ink-secondary">
@@ -156,7 +156,7 @@ function FilterControlsBody({
                 const raw = e.target.value;
                 onExperienceChange(filters.minExp, raw === '' ? null : Number(raw));
               }}
-              className="h-8 rounded-[8px] border border-border-strong bg-surface px-2.5 text-xs text-ink tabular-nums"
+              className="crystal-well h-8 rounded-[10px] px-2.5 text-xs text-ink tabular-nums focus:border-primary focus:bg-white/95 focus:outline-none"
             />
           </label>
         </div>
@@ -172,7 +172,7 @@ function FilterControlsBody({
               const val = e.target.value;
               onMaxNoticeChange(val === '' ? null : Number(val));
             }}
-            className="h-8 rounded-[8px] border border-border-strong bg-surface px-2.5 text-xs text-ink"
+            className="crystal-well h-8 rounded-[10px] px-2.5 text-xs text-ink focus:border-primary focus:bg-white/95 focus:outline-none"
           >
             {NOTICE_OPTIONS.map((opt) => (
               <option key={opt.label} value={opt.value === null ? '' : String(opt.value)}>
@@ -349,7 +349,7 @@ export function FilterBar({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search name, company, skill, referrer…"
             aria-label="Search candidates"
-            className="h-8 w-full rounded-[8px] border border-border-strong bg-surface pr-8 pl-8 text-[13px] text-ink placeholder:text-ink-muted shadow-2xs transition-colors focus:border-primary focus:outline-none"
+            className="crystal-well h-8.5 w-full rounded-[12px] pr-8 pl-8 text-[13px] text-ink placeholder:text-ink-muted transition-all focus:border-primary focus:bg-white/90 focus:outline-none"
           />
           {filters.search ? (
             <button
@@ -497,14 +497,14 @@ export function FilterBar({
 
         <div className="ml-auto flex items-center gap-2">
           {/* Density Toggle (Tactile Segmented) */}
-          <fieldset className="tactile-track m-0 hidden items-center rounded-[8px] p-0.5 lg:inline-flex">
+          <fieldset className="tactile-track m-0 hidden items-center rounded-[12px] p-0.5 lg:inline-flex">
             <legend className="sr-only">Table row density</legend>
             <button
               type="button"
               onClick={() => setDensity('compact')}
               aria-pressed={density === 'compact'}
               className={cn(
-                'inline-flex h-7 cursor-pointer items-center gap-1 rounded-[6px] px-2 text-xs font-medium transition-colors',
+                'inline-flex h-7 cursor-pointer items-center gap-1 rounded-[9px] px-2.5 text-xs font-medium transition-colors',
                 density === 'compact'
                   ? 'tactile-control text-ink'
                   : 'text-ink-secondary hover:text-ink'
@@ -518,7 +518,7 @@ export function FilterBar({
               onClick={() => setDensity('comfortable')}
               aria-pressed={density === 'comfortable'}
               className={cn(
-                'inline-flex h-7 cursor-pointer items-center gap-1 rounded-[6px] px-2 text-xs font-medium transition-colors',
+                'inline-flex h-7 cursor-pointer items-center gap-1 rounded-[9px] px-2.5 text-xs font-medium transition-colors',
                 density === 'comfortable'
                   ? 'tactile-control text-ink'
                   : 'text-ink-secondary hover:text-ink'
@@ -691,7 +691,7 @@ export function FilterBar({
               }
             }}
             placeholder="e.g. Bengaluru seniors (≤ 30d)"
-            className="h-9 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink focus:border-primary focus:outline-none"
+            className="crystal-well h-10 rounded-[12px] px-3.5 text-sm text-ink focus:border-primary focus:bg-white/95 focus:outline-none"
           />
           {saveViewError ? (
             <span className="text-xs text-status-rejected-fg">{saveViewError}</span>

@@ -51,8 +51,8 @@ function SegmentBar({
           style={{ width: `${segment.widthPercent}%` }}
           aria-label={`${segment.item.role} at ${segment.item.company}, ${formatMonthLabel(segment.item.startMonth)} to ${formatMonthLabel(segment.item.endMonth)}, ${segment.durationText}`}
           className={cn(
-            'relative block shrink-0 cursor-pointer rounded-[3px] transition-all duration-100 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary',
-            isExpanded ? 'h-3.5' : 'h-2',
+            'relative block shrink-0 cursor-pointer rounded-full transition-all duration-150 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary',
+            isExpanded ? 'h-3.5' : 'h-2.5',
             toneClass,
             isSelected && 'ring-2 ring-primary/40 ring-offset-1'
           )}
@@ -62,7 +62,7 @@ function SegmentBar({
         <RadixTooltip.Content
           side="top"
           sideOffset={6}
-          className="z-50 max-w-64 rounded-[10px] border border-border bg-surface px-3 py-2 text-xs text-ink shadow-lg"
+          className="glass-surface glass-surface-strong z-50 max-w-64 rounded-[14px] px-3.5 py-2.5 text-xs text-ink"
         >
           <div className="font-semibold text-ink">{segment.item.company}</div>
           <div className="mt-0.5 text-ink-secondary">{segment.item.role}</div>
@@ -98,8 +98,8 @@ export function CareerTimeline({
       <div className={cn('flex flex-col gap-1', className)}>
         <div
           className={cn(
-            'flex items-center gap-1.5 rounded-[4px] border border-dashed border-border-strong bg-surface-subtle px-2 text-ink-secondary',
-            variant === 'compact' ? 'h-5 text-[11px]' : 'h-8 text-xs'
+            'crystal-well flex items-center gap-1.5 rounded-full border-dashed px-2.5 text-ink-secondary',
+            variant === 'compact' ? 'h-5.5 text-[11px]' : 'h-8 text-xs'
           )}
         >
           <Briefcase className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -141,7 +141,7 @@ export function CareerTimeline({
       </div>
 
       {isExpanded && activeSegment ? (
-        <div className="mt-1 rounded-[8px] border border-border bg-surface-subtle px-2.5 py-1.5 text-xs">
+        <div className="crystal-well mt-1 rounded-[12px] px-3 py-2 text-xs">
           <div className="font-medium text-ink">{activeSegment.item.company}</div>
           <div className="text-ink-secondary">
             {activeSegment.item.role} · {formatMonthLabel(activeSegment.item.startMonth)} –{' '}

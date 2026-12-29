@@ -112,7 +112,7 @@ export function AppShell({
         >
           <GlassSurface
             refraction
-            className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[20px] p-3"
+            className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[24px] p-3.5"
           >
             <div className="flex min-h-0 flex-1 flex-col gap-5">
               {/* Brand header with custom TalentTap emblem — stacks vertically when collapsed so logo and expand button never overlap */}
@@ -176,11 +176,11 @@ export function AppShell({
                       aria-current={isActive ? 'page' : undefined}
                       title={sidebarCollapsed ? item.label : undefined}
                       className={cn(
-                        'flex cursor-pointer items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium transition-colors duration-100',
+                        'flex cursor-pointer items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-[13px] font-medium transition-all duration-120',
                         sidebarCollapsed && 'justify-center px-0',
                         isActive
                           ? 'tactile-control text-ink'
-                          : 'text-ink-secondary hover:bg-surface/75 hover:text-ink'
+                          : 'text-ink-secondary hover:bg-white/55 hover:text-ink'
                       )}
                     >
                       <Icon
@@ -276,7 +276,7 @@ export function AppShell({
                     </button>
                   </div>
 
-                  <div className="flex flex-col gap-2 rounded-[10px] border border-border/80 bg-surface/75 p-2.5 text-xs">
+                  <div className="crystal-well flex flex-col gap-2 rounded-[16px] p-3 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <label htmlFor="pref-privacy" className="cursor-pointer text-ink">
                         Hide salary &amp; contact
@@ -332,7 +332,7 @@ export function AppShell({
             <GlassSurface
               intensity="strong"
               refraction
-              className="flex flex-wrap items-center justify-between gap-2.5 rounded-[18px] px-4 py-2.5"
+              className="flex flex-nowrap items-center justify-between gap-2 rounded-[22px] px-3 py-2.5 sm:px-4.5 sm:py-3"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 {/* Mobile Brand + Job Dropdown */}
@@ -352,7 +352,7 @@ export function AppShell({
                         <DropdownMenuTrigger asChild>
                           <button
                             type="button"
-                            className="inline-flex max-w-[210px] cursor-pointer items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-2.5 py-1 text-left text-sm font-semibold text-ink sm:max-w-[300px]"
+                            className="crystal-well inline-flex max-w-[175px] cursor-pointer items-center gap-1.5 rounded-[11px] px-2.5 py-1 text-left text-xs font-semibold text-ink sm:max-w-[300px] sm:text-sm"
                           >
                             <Briefcase
                               className="h-3.5 w-3.5 shrink-0 text-primary"
@@ -385,7 +385,7 @@ export function AppShell({
                       {activeJob ? activeJob.title : 'All job openings'}
                     </h1>
 
-                    <span className="hidden rounded-[6px] border border-border bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-ink-secondary sm:inline-flex">
+                    <span className="hidden rounded-full border border-white/85 bg-white/65 px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary shadow-2xs sm:inline-flex">
                       {isRemoteApiMode ? 'REST API' : 'Sample data'}
                     </span>
                   </div>

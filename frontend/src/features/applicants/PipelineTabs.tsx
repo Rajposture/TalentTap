@@ -29,7 +29,7 @@ export function PipelineTabs({ activeTab, counts, onChange }: PipelineTabsProps)
     <div
       role="tablist"
       aria-label="Pipeline stage filter"
-      className="tactile-track inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[12px] p-1 thin-scrollbar"
+      className="tactile-track inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[16px] p-1 thin-scrollbar"
     >
       {TABS.map((tab) => {
         const isActive = activeTab === tab.id;
@@ -41,7 +41,7 @@ export function PipelineTabs({ activeTab, counts, onChange }: PipelineTabsProps)
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
             className={cn(
-              'relative z-10 inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[13px] font-medium transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary',
+              'relative z-10 inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[12px] px-3 py-1.5 text-[13px] font-medium transition-colors duration-120 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary',
               isActive ? 'text-ink' : 'text-ink-secondary hover:text-ink'
             )}
           >
@@ -53,15 +53,15 @@ export function PipelineTabs({ activeTab, counts, onChange }: PipelineTabsProps)
                     ? { duration: 0 }
                     : { type: 'spring', stiffness: 520, damping: 38, mass: 0.7 }
                 }
-                className="tactile-control pointer-events-none absolute inset-0 -z-10 rounded-[8px]"
+                className="tactile-control pointer-events-none absolute inset-0 -z-10 rounded-[12px]"
               />
             ) : null}
             <span>{tab.label}</span>
             <CountUp
               value={counts[tab.id]}
               className={cn(
-                'rounded-[5px] px-1.5 py-0.5 text-[11px] font-semibold leading-none',
-                isActive ? 'bg-primary-soft text-primary' : 'bg-surface/75 text-ink-secondary'
+                'rounded-full px-1.5 py-0.5 text-[11px] font-semibold leading-none',
+                isActive ? 'bg-primary-soft text-primary' : 'bg-white/65 text-ink-secondary'
               )}
             />
           </button>

@@ -147,8 +147,8 @@ export function InsightsView({ items, jobId }: InsightsViewProps) {
         </div>
       </div>
 
-      {/* Hero Spline Card — inspired by Apple precision & clean smooth cubic curves */}
-      <SpotlightCard as="section" className="rounded-[18px] p-5">
+      {/* Hero Spline Card — crystal iOS glass curve */}
+      <SpotlightCard as="section" className="rounded-[24px] p-5.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="text-[15px] font-semibold tracking-[-0.018em] text-ink">
@@ -313,12 +313,9 @@ export function InsightsView({ items, jobId }: InsightsViewProps) {
         </div>
 
         {/* Serene inset metric strip underneath curve (harmonized with reference aesthetic) */}
-        <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-border/70 pt-4 sm:grid-cols-3">
-          <SpotlightCard
-            tone="subtle"
-            className="flex items-center gap-3 rounded-[12px] px-3.5 py-3"
-          >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-status-shortlisted-border bg-status-shortlisted-bg text-status-shortlisted-fg">
+        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-white/70 pt-4 sm:grid-cols-3">
+          <SpotlightCard tone="subtle" className="flex items-center gap-3 rounded-[16px] px-4 py-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border border-status-shortlisted-border bg-status-shortlisted-bg text-status-shortlisted-fg">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
@@ -329,11 +326,8 @@ export function InsightsView({ items, jobId }: InsightsViewProps) {
             </div>
           </SpotlightCard>
 
-          <SpotlightCard
-            tone="subtle"
-            className="flex items-center gap-3 rounded-[12px] px-3.5 py-3"
-          >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#EAD39C] bg-gold-soft text-[#9A6E0E]">
+          <SpotlightCard tone="subtle" className="flex items-center gap-3 rounded-[16px] px-4 py-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border border-[#EAD39C] bg-gold-soft text-[#9A6E0E]">
               <Clock className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
@@ -344,11 +338,8 @@ export function InsightsView({ items, jobId }: InsightsViewProps) {
             </div>
           </SpotlightCard>
 
-          <SpotlightCard
-            tone="subtle"
-            className="flex items-center gap-3 rounded-[12px] px-3.5 py-3"
-          >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-primary-border bg-ice text-primary">
+          <SpotlightCard tone="subtle" className="flex items-center gap-3 rounded-[16px] px-4 py-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border border-primary-border bg-ice text-primary">
               <TrendingUp className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
@@ -364,7 +355,7 @@ export function InsightsView({ items, jobId }: InsightsViewProps) {
       {/* Row 2: Interactive Animated Funnel + Stage Dwell Bottleneck Chart */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {/* Bespoke Animated Pipeline Funnel */}
-        <SpotlightCard as="section" className="flex flex-col gap-3.5 rounded-[18px] p-5">
+        <SpotlightCard as="section" className="flex flex-col gap-3.5 rounded-[24px] p-5.5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="text-[15px] font-semibold tracking-[-0.018em] text-ink">
@@ -374,7 +365,7 @@ export function InsightsView({ items, jobId }: InsightsViewProps) {
                 Live stage distribution and share of total applicants
               </p>
             </div>
-            <span className="rounded-[8px] border border-border bg-surface-subtle px-2.5 py-1 text-xs font-semibold text-ink tabular-nums">
+            <span className="rounded-full border border-white/85 bg-white/70 px-3 py-1 text-xs font-semibold text-ink tabular-nums shadow-2xs">
               {insights.total} total
             </span>
           </div>
@@ -426,7 +417,7 @@ export function InsightsView({ items, jobId }: InsightsViewProps) {
         </SpotlightCard>
 
         {/* Stage Dwell Velocity with Gold Bottleneck Highlight */}
-        <SpotlightCard as="section" className="flex flex-col gap-3 rounded-[18px] p-5">
+        <SpotlightCard as="section" className="flex flex-col gap-3 rounded-[24px] p-5.5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="text-[15px] font-semibold tracking-[-0.018em] text-ink">
@@ -507,7 +498,7 @@ export function InsightsView({ items, jobId }: InsightsViewProps) {
       </div>
 
       {/* Row 3: Channel Quality & Referral Conversion */}
-      <SpotlightCard as="section" className="flex flex-col gap-3 rounded-[18px] p-5">
+      <SpotlightCard as="section" className="flex flex-col gap-3 rounded-[24px] p-5.5">
         <div>
           <h3 className="text-[15px] font-semibold tracking-[-0.018em] text-ink">
             Sources &amp; progression rate

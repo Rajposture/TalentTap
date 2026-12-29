@@ -478,13 +478,13 @@ export function ApplicantsTable({
       : 0;
 
   return (
-    <div className="surface-content overflow-hidden rounded-[14px]">
+    <div className="surface-content overflow-hidden rounded-[22px]">
       <div
         ref={scrollContainerRef}
         className="thin-scrollbar relative max-h-[calc(100dvh-252px)] min-h-[360px] overflow-auto"
       >
         <table className="w-full border-separate border-spacing-0 text-left text-[13px]">
-          <thead className="sticky top-0 z-20 bg-surface-subtle">
+          <thead className="sticky top-0 z-20 bg-[#EBF2FA]/85 backdrop-blur-md">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
@@ -501,10 +501,10 @@ export function ApplicantsTable({
                         minWidth: header.getSize(),
                       }}
                       className={cn(
-                        'border-b border-border bg-surface-subtle px-2.5 py-2.5 text-xs font-semibold text-ink-secondary whitespace-nowrap',
-                        isSelect && 'sticky left-0 z-30 bg-surface-subtle px-1.5',
+                        'border-b border-white/80 bg-[#EBF2FA]/85 px-2.5 py-3 text-xs font-semibold text-ink-secondary whitespace-nowrap backdrop-blur-md',
+                        isSelect && 'sticky left-0 z-30 bg-[#EBF2FA]/95 px-1.5',
                         isName &&
-                          'sticky left-[36px] z-30 border-r border-border/80 bg-surface-subtle shadow-[4px_0_8px_-6px_rgba(15,27,45,0.16)]',
+                          'sticky left-[36px] z-30 border-r border-border/70 bg-[#EBF2FA]/95 shadow-[6px_0_14px_-8px_rgba(11,25,44,0.18)]',
                         isActions && 'text-right'
                       )}
                     >
@@ -533,16 +533,16 @@ export function ApplicantsTable({
               const isComparing = compareSet.has(item.application.id);
 
               const rowBg = isOpen
-                ? 'bg-primary-soft/80'
+                ? 'bg-primary-soft/75'
                 : isSelected
-                  ? 'bg-primary-soft/50'
-                  : 'bg-white/60 hover:bg-white/95';
+                  ? 'bg-primary-soft/45'
+                  : 'bg-white/38 hover:bg-white/75';
 
               const stickyCellBg = isOpen
-                ? 'bg-[#DCE8F5]'
+                ? 'bg-[#D7E6F7]/95'
                 : isSelected
-                  ? 'bg-[#EAF1FA]'
-                  : 'bg-[#F8FAFD] group-hover/row:bg-white';
+                  ? 'bg-[#E5EFFA]/95'
+                  : 'bg-[#F0F5FB]/92 group-hover/row:bg-white/95';
 
               return (
                 <ContextMenu key={row.id}>

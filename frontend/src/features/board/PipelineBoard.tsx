@@ -56,8 +56,8 @@ function BoardCardContent({
   return (
     <SpotlightCard
       className={cn(
-        'flex flex-col gap-2 rounded-[13px] p-3 text-left',
-        isOverlay && 'rotate-[0.8deg] shadow-xl ring-2 ring-primary/35'
+        'flex flex-col gap-2 rounded-[18px] p-3.5 text-left',
+        isOverlay && 'rotate-[0.8deg] shadow-2xl ring-2 ring-primary/35'
       )}
     >
       <div className="flex items-start justify-between gap-2">
@@ -205,13 +205,13 @@ function StageColumn({
       ref={setNodeRef}
       aria-label={`${STATUS_META[status].label} stage (${items.length})`}
       className={cn(
-        'flex min-h-[420px] w-[280px] shrink-0 flex-col rounded-[14px] border border-border bg-surface-inset/75 p-2.5 transition-colors lg:w-auto lg:min-w-[230px] lg:flex-1',
-        isOver && 'border-primary bg-primary-soft/50 ring-2 ring-primary/25'
+        'crystal-well flex min-h-[420px] w-[284px] shrink-0 flex-col rounded-[22px] p-3 transition-all lg:w-auto lg:min-w-[234px] lg:flex-1',
+        isOver && 'border-primary bg-primary-soft/60 ring-2 ring-primary/30'
       )}
     >
       <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
         <StatusBadge status={status} />
-        <span className="rounded-[5px] bg-surface px-1.5 py-0.5 text-xs font-semibold text-ink-secondary tabular-nums">
+        <span className="rounded-full border border-white/85 bg-white/75 px-2 py-0.5 text-xs font-semibold text-ink-secondary tabular-nums shadow-2xs">
           {items.length}
         </span>
       </div>

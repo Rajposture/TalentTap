@@ -42,7 +42,7 @@ export function BulkActionBar({
             refraction
             role="region"
             aria-label="Bulk candidate actions"
-            className="flex flex-wrap items-center justify-center gap-2 rounded-[14px] px-3.5 py-2.5"
+            className="flex flex-wrap items-center justify-center gap-2 rounded-[20px] px-4 py-2.5"
           >
             <span className="mr-1 text-xs font-semibold text-ink tabular-nums">
               {selectedCount} selected
@@ -74,7 +74,7 @@ export function BulkActionBar({
               type="button"
               onClick={onClearSelection}
               aria-label="Clear selection"
-              className="ml-1 cursor-pointer rounded-[6px] px-2 py-1 text-xs font-medium text-ink-secondary hover:bg-surface-inset hover:text-ink"
+              className="ml-1 cursor-pointer rounded-[10px] px-2.5 py-1 text-xs font-medium text-ink-secondary hover:bg-white/60 hover:text-ink"
             >
               Clear
             </button>

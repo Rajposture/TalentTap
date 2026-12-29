@@ -151,10 +151,10 @@ export function CandidateDrawer({
   const isComparing = item ? compareIds.includes(item.application.id) : false;
 
   const drawerInner = item ? (
-    <div className="flex h-full flex-col overflow-hidden bg-surface">
+    <div className="flex h-full flex-col overflow-hidden bg-transparent">
       {/* Liquid Glass Sticky Drawer Header */}
-      <div className="sticky top-0 z-20 p-3 pb-0">
-        <GlassSurface intensity="strong" className="rounded-[14px] px-4 py-3">
+      <div className="sticky top-0 z-20 p-3.5 pb-0">
+        <GlassSurface intensity="strong" refraction className="rounded-[20px] px-4.5 py-3.5">
           {/* Mobile drag handle */}
           <div className="mb-2 flex justify-center md:hidden" aria-hidden="true">
             <span className="h-1 w-10 rounded-full bg-border-strong" />
@@ -357,7 +357,7 @@ export function CandidateDrawer({
 
             {/* Contact & Links */}
             <section aria-label="Contact and links">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-border bg-surface p-3 text-xs">
+              <div className="crystal-well flex flex-wrap items-center justify-between gap-2 rounded-[16px] p-3.5 text-xs">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-ink-secondary">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
@@ -386,7 +386,7 @@ export function CandidateDrawer({
                     href={item.candidate.resumeUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-[7px] border border-border-strong bg-surface-subtle px-2.5 py-1 text-xs font-medium text-ink hover:border-primary hover:text-primary"
+                    className="inline-flex items-center gap-1 rounded-[10px] border border-white/85 bg-white/70 px-2.5 py-1 text-xs font-medium text-ink shadow-2xs transition-colors hover:border-primary hover:bg-white/90 hover:text-primary"
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Resume</span>
@@ -397,7 +397,7 @@ export function CandidateDrawer({
                       href={item.candidate.portfolioUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-[7px] border border-border-strong bg-surface-subtle px-2.5 py-1 text-xs font-medium text-ink hover:border-primary hover:text-primary"
+                      className="inline-flex items-center gap-1 rounded-[10px] border border-white/85 bg-white/70 px-2.5 py-1 text-xs font-medium text-ink shadow-2xs transition-colors hover:border-primary hover:bg-white/90 hover:text-primary"
                     >
                       <span>Portfolio</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -420,7 +420,7 @@ export function CandidateDrawer({
               <h2 className="mb-1.5 text-xs font-semibold tracking-wide text-ink-secondary uppercase">
                 Reason for change
               </h2>
-              <p className="rounded-[10px] border border-border bg-surface-subtle/60 px-3.5 py-2.5 text-[13px] leading-relaxed text-ink">
+              <p className="crystal-well rounded-[16px] px-4 py-3 text-[13px] leading-relaxed text-ink">
                 {item.candidate.reasonForChange}
               </p>
             </section>
@@ -434,7 +434,7 @@ export function CandidateDrawer({
                 {item.candidate.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-[6px] border border-border bg-surface-subtle px-2.5 py-1 text-xs font-medium text-ink"
+                    className="rounded-full border border-white/85 bg-white/65 px-3 py-1 text-xs font-medium text-ink shadow-2xs"
                   >
                     {skill}
                   </span>
@@ -447,7 +447,7 @@ export function CandidateDrawer({
               <h2 className="mb-2 text-xs font-semibold tracking-wide text-ink-secondary uppercase">
                 Career timeline
               </h2>
-              <div className="rounded-[12px] border border-border bg-surface p-3.5">
+              <div className="crystal-well rounded-[18px] p-4">
                 <CareerTimeline workHistory={item.candidate.workHistory} variant="expanded" />
 
                 {item.candidate.workHistory.length > 0 ? (
@@ -455,7 +455,7 @@ export function CandidateDrawer({
                     {[...item.candidate.workHistory].reverse().map((role) => (
                       <li key={role.id} className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-start gap-2.5">
-                          <div className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border border-border bg-surface-subtle text-ink-secondary">
+                          <div className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] border border-white/80 bg-white/70 text-ink-secondary">
                             <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
@@ -521,7 +521,7 @@ export function CandidateDrawer({
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}
                 placeholder="Add structured observations, interview focus areas, or follow-up questions. Notes autosave."
-                className="w-full rounded-[10px] border border-border-strong bg-surface px-3 py-2.5 text-[13px] leading-relaxed text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none"
+                className="crystal-well w-full rounded-[14px] px-3.5 py-2.5 text-[13px] leading-relaxed text-ink placeholder:text-ink-muted transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
               />
             </section>
 
@@ -624,11 +624,11 @@ export function CandidateDrawer({
                 dragElastic={{ top: 0, bottom: 0.3 }}
                 onDragEnd={handleMobileDragEnd}
                 className={cn(
-                  'fixed z-50 flex flex-col overflow-hidden border border-border bg-surface shadow-2xl focus:outline-none',
-                  // Phone: draggable bottom sheet
-                  'inset-x-0 bottom-0 h-[92dvh] rounded-t-[20px]',
-                  // Desktop/Tablet: slide-over right panel
-                  'md:inset-y-3 md:right-3 md:left-auto md:h-auto md:w-[580px] md:max-w-[calc(100vw-24px)] md:rounded-[18px]'
+                  'glass-surface glass-surface-strong fixed z-50 flex flex-col overflow-hidden focus:outline-none',
+                  // Phone: smooth draggable crystal bottom sheet
+                  'inset-x-0 bottom-0 h-[92dvh] rounded-t-[28px]',
+                  // Desktop/Tablet: sculptural crystal slide-over panel
+                  'md:inset-y-3 md:right-3 md:left-auto md:h-auto md:w-[590px] md:max-w-[calc(100vw-24px)] md:rounded-[26px]'
                 )}
               >
                 {drawerInner}

@@ -11,24 +11,24 @@ const buttonVariants = cva(
         tactile: 'tactile-control text-ink',
         primary: 'tactile-control-primary text-white',
         subtle:
-          'bg-surface-subtle text-ink border border-border hover:bg-surface-inset hover:border-border-strong active:translate-y-[0.5px] transition-colors duration-100',
+          'bg-white/55 text-ink border border-white/80 ring-1 ring-primary/10 backdrop-blur-md shadow-xs hover:bg-white/80 active:translate-y-[0.5px] transition-all duration-120',
         ghost:
-          'bg-transparent text-ink-secondary border border-transparent hover:bg-surface-inset/80 hover:text-ink active:bg-surface-inset transition-colors duration-100',
+          'bg-transparent text-ink-secondary border border-transparent hover:bg-white/55 hover:text-ink active:bg-white/75 transition-all duration-120',
         danger:
-          'bg-status-rejected-bg text-status-rejected-fg border border-status-rejected-border hover:bg-red-100/80 active:translate-y-[0.5px] transition-colors duration-100',
+          'bg-status-rejected-bg text-status-rejected-fg border border-status-rejected-border shadow-xs hover:bg-red-100/90 active:translate-y-[0.5px] transition-all duration-120',
         dangerSolid:
-          'bg-status-rejected-fg text-white border border-red-800 shadow-sm hover:bg-red-800 active:translate-y-[0.5px] transition-colors duration-100',
+          'bg-status-rejected-fg text-white border border-red-900 shadow-md hover:bg-red-800 active:translate-y-[0.5px] transition-all duration-120',
         shortlist:
-          'bg-status-shortlisted-bg text-status-shortlisted-fg border border-status-shortlisted-border hover:bg-emerald-100/80 active:translate-y-[0.5px] transition-colors duration-100',
-        hold: 'bg-status-hold-bg text-status-hold-fg border border-status-hold-border hover:bg-amber-100/80 active:translate-y-[0.5px] transition-colors duration-100',
+          'bg-status-shortlisted-bg text-status-shortlisted-fg border border-status-shortlisted-border shadow-xs hover:bg-emerald-100/90 active:translate-y-[0.5px] transition-all duration-120',
+        hold: 'bg-status-hold-bg text-status-hold-fg border border-status-hold-border shadow-xs hover:bg-amber-100/90 active:translate-y-[0.5px] transition-all duration-120',
       },
       size: {
-        xs: 'h-7 px-2 text-xs rounded-[6px]',
-        sm: 'h-8 px-2.5 text-[13px] rounded-[8px]',
-        md: 'h-9 px-3.5 text-sm rounded-[8px]',
-        lg: 'h-10 px-4 text-sm rounded-[10px]',
-        iconSm: 'h-7 w-7 rounded-[6px]',
-        icon: 'h-8 w-8 rounded-[8px]',
+        xs: 'h-7 px-2.5 text-xs rounded-[10px]',
+        sm: 'h-8 px-3 text-[13px] rounded-[11px]',
+        md: 'h-9 px-4 text-sm rounded-[12px]',
+        lg: 'h-10 px-4.5 text-sm rounded-[14px]',
+        iconSm: 'h-7 w-7 rounded-[10px]',
+        icon: 'h-8 w-8 rounded-[11px]',
       },
     },
     defaultVariants: {

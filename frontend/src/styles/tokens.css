@@ -1,85 +1,88 @@
 @theme {
-  /* Executive Palette — Midnight Navy + Architectural Platinum + Muted Ice Steel */
-  --color-canvas: #e2e9f2;
+  /* Executive Crystal Palette — Midnight Navy + Platinum Crystal + Muted Ice Steel */
+  --color-canvas: #dce5f2;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f3f6fa;
-  --color-surface-inset: #dce4f0;
+  --color-surface-subtle: #eff4fa;
+  --color-surface-inset: #d5e0ee;
   --color-ice: #dce8f5;
-  --color-ink: #0f1d30;
-  --color-ink-secondary: #3e5068;
-  --color-ink-muted: #5c6f87;
-  --color-primary: #1f436b;
-  --color-primary-hover: #163354;
-  --color-primary-soft: #dce8f5;
-  --color-primary-border: #adc4df;
-  --color-border: #c5d3e4;
-  --color-border-strong: #9fb3cc;
+  --color-ink: #0b192c;
+  --color-ink-secondary: #344760;
+  --color-ink-muted: #526680;
+  --color-primary: #1e446e;
+  --color-primary-hover: #153354;
+  --color-primary-soft: #d7e6f7;
+  --color-primary-border: #a4c0e0;
+  --color-border: #bfcfdf;
+  --color-border-strong: #96aecb;
   --color-gold-accent: #b88920;
-  --color-gold-soft: #fbf5e6;
+  --color-gold-soft: #fbf4e2;
 
-  /* Status tokens — refined executive tones, WCAG AA/AAA contrast (always paired with icon + text) */
-  --color-status-new-fg: #24364d;
-  --color-status-new-bg: #e9eff7;
-  --color-status-new-border: #bdcee0;
+  /* Status tokens — refined crystal-tinted executive pills (always color + icon + text) */
+  --color-status-new-fg: #1f3249;
+  --color-status-new-bg: rgba(232, 240, 249, 0.84);
+  --color-status-new-border: #b7c9de;
 
-  --color-status-shortlisted-fg: #0e5e30;
-  --color-status-shortlisted-bg: #e6f4ec;
-  --color-status-shortlisted-border: #99d5b3;
+  --color-status-shortlisted-fg: #0c5a2d;
+  --color-status-shortlisted-bg: rgba(226, 244, 233, 0.86);
+  --color-status-shortlisted-border: #90d0ac;
 
-  --color-status-hold-fg: #8e4e07;
-  --color-status-hold-bg: #fdf4e1;
-  --color-status-hold-border: #ecc780;
+  --color-status-hold-fg: #874905;
+  --color-status-hold-bg: rgba(253, 242, 219, 0.88);
+  --color-status-hold-border: #e8c074;
 
-  --color-status-scheduled-fg: #193d66;
-  --color-status-scheduled-bg: #dae7f6;
-  --color-status-scheduled-border: #a0bedf;
+  --color-status-scheduled-fg: #163a63;
+  --color-status-scheduled-bg: rgba(214, 230, 248, 0.88);
+  --color-status-scheduled-border: #97b8dd;
 
-  --color-status-rejected-fg: #991b22;
-  --color-status-rejected-bg: #fcebee;
-  --color-status-rejected-border: #eeb3b8;
+  --color-status-rejected-fg: #941920;
+  --color-status-rejected-bg: rgba(252, 232, 236, 0.88);
+  --color-status-rejected-border: #ebaab0;
 
-  /* Architectural Executive Typography (Inter + Plus Jakarta Sans ahead of Windows Segoe UI) */
+  /* Executive Typography */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
   --font-display:
     "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Refined Architectural Corner Radii */
-  --radius-outer: 1.125rem;
-  --radius-card: 0.875rem;
-  --radius-control: 0.5625rem;
-  --radius-badge: 0.4375rem;
+  /* Smooth Apple iOS Continuous Corner Radii */
+  --radius-outer: 1.5rem;
+  --radius-card: 1.375rem;
+  --radius-control: 0.75rem;
+  --radius-badge: 9999px;
 
-  /* Deep Multi-Layered Executive Elevation Shadows */
+  /* Deep Sculpted Multi-Layered Crystal Elevation Shadows */
   --shadow-content:
-    0 2px 4px rgba(15, 29, 48, 0.06), 0 12px 32px -12px rgba(15, 29, 48, 0.16),
-    0 1px 2px rgba(15, 29, 48, 0.05);
+    0 24px 54px -22px rgba(11, 25, 44, 0.24), 0 10px 24px -10px rgba(20, 44, 74, 0.14),
+    0 2px 5px rgba(11, 25, 44, 0.07);
   --shadow-glass:
-    0 22px 50px -16px rgba(15, 29, 48, 0.28), 0 8px 20px -8px rgba(25, 61, 102, 0.16),
-    0 2px 4px rgba(15, 29, 48, 0.08);
+    0 28px 64px -20px rgba(11, 25, 44, 0.32), 0 12px 26px -10px rgba(22, 54, 92, 0.18),
+    0 2px 6px rgba(11, 25, 44, 0.08);
   --shadow-tactile:
-    0 2px 4px rgba(15, 29, 48, 0.1), 0 4px 10px -4px rgba(15, 29, 48, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    0 4px 12px -4px rgba(11, 25, 44, 0.16), 0 2px 4px rgba(11, 25, 44, 0.09),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
   --shadow-tactile-pressed:
-    inset 0 2px 4px rgba(15, 29, 48, 0.18), inset 0 1px 1px rgba(15, 29, 48, 0.1);
+    inset 0 2px 5px rgba(11, 25, 44, 0.2), inset 0 1px 1px rgba(11, 25, 44, 0.12);
   --shadow-tactile-track:
-    inset 0 1.5px 3.5px rgba(15, 29, 48, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+    inset 0 2px 5px rgba(11, 25, 44, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.88);
 }
 
 :root {
   color-scheme: light;
-  /* True Sculptural Liquid Glass optical tokens */
-  --glass-bg: rgba(255, 255, 255, 0.46);
-  --glass-bg-strong: rgba(255, 255, 255, 0.62);
-  --glass-border: rgba(255, 255, 255, 0.78);
+  /* Optical iOS Crystal Liquid Glass tokens */
+  --glass-bg: rgba(255, 255, 255, 0.44);
+  --glass-bg-strong: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.86);
   --glass-rim:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.6),
-    inset 0 -1.5px 0 rgba(20, 36, 58, 0.12), 0 0 0 1px rgba(20, 36, 58, 0.09);
-  --glass-blur: 32px;
-  --glass-saturate: 215%;
-  --focus-ring-color: #1f436b;
-  /* Subtle brushed-champagne pointer sheen (refined, never loud yellow) */
-  --gold-glow-inner: rgba(218, 174, 72, 0.12);
-  --gold-glow-mid: rgba(196, 152, 54, 0.045);
-  --gold-border-glint: rgba(184, 137, 32, 0.42);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1.5px 0 rgba(22, 54, 92, 0.14),
+    inset -1px 0 0 rgba(22, 54, 92, 0.06),
+    0 0 0 1px rgba(22, 54, 92, 0.09);
+  --glass-blur: 34px;
+  --glass-saturate: 220%;
+  --focus-ring-color: #1e446e;
+  /* Understated brushed-champagne crystal glint */
+  --gold-glow-inner: rgba(226, 184, 82, 0.15);
+  --gold-glow-mid: rgba(204, 160, 58, 0.055);
+  --gold-border-glint: rgba(190, 144, 38, 0.48);
 }
