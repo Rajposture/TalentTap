@@ -298,7 +298,7 @@ export function LandingPage() {
           >
             <div className="flex items-center gap-3">
               <motion.img
-                src="/logo.png"
+                src={`${import.meta.env.BASE_URL}logo.png`}
                 alt="TalentTap logo"
                 className="h-10 w-10 rounded-[12px] border border-white/80 bg-white/55 object-contain p-1"
                 whileHover={{ rotate: [0, -18, 18, -8, 0], scale: 1.25 }}

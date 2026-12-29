@@ -207,7 +207,11 @@ export function ApplyPage() {
       <GlassSurface intensity="strong" refraction className="rounded-[26px] p-6 sm:p-8">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[13px] border border-white/80 bg-white/55 p-1 shadow-xs backdrop-blur-sm">
-            <img src="/logo.png" alt="TalentTap logo" className="h-full w-full object-contain" />
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="TalentTap logo"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <h1 className="text-[21px] leading-tight font-semibold tracking-[-0.024em] text-ink">
