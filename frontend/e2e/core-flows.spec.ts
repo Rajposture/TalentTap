@@ -36,6 +36,13 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
     if (SCREENSHOT_DIR) {
       await page.waitForTimeout(250);
       await page.screenshot({ path: `${SCREENSHOT_DIR}/final-table-1440.png` });
+
+      // Also verify collapsed sidebar has zero logo overlap
+      await page.getByLabel('Collapse sidebar').click();
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-collapsed-1440.png` });
+      await page.getByLabel('Expand sidebar').click();
+      await page.waitForTimeout(250);
     }
 
     // 2. Search & removable chip

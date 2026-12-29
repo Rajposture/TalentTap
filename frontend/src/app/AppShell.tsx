@@ -92,7 +92,7 @@ export function AppShell({
     <div
       data-reduced-transparency={reducedTransparency ? 'true' : undefined}
       data-high-contrast={highContrast ? 'true' : undefined}
-      className="min-h-dvh bg-canvas text-ink"
+      className="min-h-dvh bg-transparent text-ink"
     >
       <a
         href="#main-workspace"
@@ -112,13 +112,20 @@ export function AppShell({
         >
           <GlassSurface
             refraction
-            className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[16px] p-3"
+            className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[20px] p-3"
           >
             <div className="flex min-h-0 flex-1 flex-col gap-5">
-              {/* Brand header with custom TalentTap emblem */}
-              <div className="flex items-center justify-between gap-2 px-1">
+              {/* Brand header with custom TalentTap emblem — stacks vertically when collapsed so logo and expand button never overlap */}
+              <div
+                className={cn(
+                  'flex gap-2 px-0.5',
+                  sidebarCollapsed
+                    ? 'flex-col items-center'
+                    : 'flex-row items-center justify-between'
+                )}
+              >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[11px] border border-border/90 bg-white p-0.5 shadow-xs">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[11px] border border-white/90 bg-white p-0.5 shadow-sm ring-1 ring-primary/10">
                     <img
                       src="/logo.png"
                       alt="TalentTap logo"
@@ -137,13 +144,14 @@ export function AppShell({
                   ) : null}
                 </div>
                 <Button
-                  variant="ghost"
+                  variant={sidebarCollapsed ? 'tactile' : 'ghost'}
                   size="iconSm"
                   onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
                   aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                  title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
                 >
                   {sidebarCollapsed ? (
-                    <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
+                    <PanelLeftOpen className="h-4 w-4 text-primary" aria-hidden="true" />
                   ) : (
                     <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
                   )}
@@ -323,7 +331,8 @@ export function AppShell({
           <header className="sticky top-0 z-30 px-3 pt-3 pb-1.5 sm:px-5">
             <GlassSurface
               intensity="strong"
-              className="flex flex-wrap items-center justify-between gap-2.5 rounded-[14px] px-3.5 py-2.5"
+              refraction
+              className="flex flex-wrap items-center justify-between gap-2.5 rounded-[18px] px-4 py-2.5"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 {/* Mobile Brand + Job Dropdown */}

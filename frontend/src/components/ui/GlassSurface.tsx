@@ -83,6 +83,7 @@ export function GlassSurface({
     >
       {allowRefraction ? (
         <svg
+          data-glass-filter="true"
           aria-hidden="true"
           className="pointer-events-none absolute h-0 w-0 overflow-hidden"
           focusable="false"
