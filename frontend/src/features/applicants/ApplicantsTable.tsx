@@ -138,7 +138,6 @@ export function ApplicantsTable({
   const hideSensitiveDetails = useUiStore((s) => s.hideSensitiveDetails);
   const selectedIds = useUiStore((s) => s.selectedIds);
   const toggleRowSelection = useUiStore((s) => s.toggleRowSelection);
-  const focusedRowIndex = useUiStore((s) => s.focusedRowIndex);
   const setFocusedRowIndex = useUiStore((s) => s.setFocusedRowIndex);
   const compareIds = useUiStore((s) => s.compareIds);
   const toggleCompareId = useUiStore((s) => s.toggleCompareId);
@@ -558,14 +557,13 @@ export function ApplicantsTable({
               const item = row.original;
               const isOpen = openApplicationId === item.application.id;
               const isSelected = selectedSet.has(item.application.id);
-              const isKeyboardFocused = focusedRowIndex === virtualRow.index;
               const isComparing = compareSet.has(item.application.id);
 
               const rowBg = isOpen
-                ? 'bg-primary-soft/55'
+                ? 'bg-white/46 shadow-[inset_0_1px_0_rgba(255,255,255,0.88),inset_0_-1px_0_rgba(255,255,255,0.55)]'
                 : isSelected
-                  ? 'bg-primary-soft/35'
-                  : 'bg-transparent hover:bg-white/28';
+                  ? 'bg-[#CFE5FB]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'
+                  : 'bg-transparent hover:bg-white/32';
 
               const stickyCellBg = isScrolledX
                 ? isOpen
@@ -599,9 +597,8 @@ export function ApplicantsTable({
                       }}
                       style={{ height: `${rowHeight}px` }}
                       className={cn(
-                        'group/row cursor-pointer transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary',
-                        rowBg,
-                        isKeyboardFocused && 'ring-1 ring-inset ring-primary/35'
+                        'group/row cursor-pointer transition-colors duration-150 focus-visible:bg-white/48 focus-visible:outline-none',
+                        rowBg
                       )}
                     >
                       {row.getVisibleCells().map((cell) => {
@@ -631,6 +628,17 @@ export function ApplicantsTable({
                               isActions && 'text-right'
                             )}
                           >
+                            {isSelect ? (
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  'pointer-events-none absolute top-2.5 bottom-2.5 left-1 w-[3px] rounded-full bg-gradient-to-b from-[#3B77B8] via-[#1C4470] to-[#D4A12A] shadow-[0_0_8px_rgba(36,74,117,0.42)] transition-opacity duration-150',
+                                  isOpen || isSelected
+                                    ? 'opacity-100'
+                                    : 'opacity-0 group-focus-visible/row:opacity-100'
+                                )}
+                              />
+                            ) : null}
                             <table.FlexRender cell={cell} />
                           </td>
                         );
