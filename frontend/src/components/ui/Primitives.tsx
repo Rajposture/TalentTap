@@ -39,8 +39,8 @@ export function TactileSwitch({
     >
       <RadixSwitch.Thumb
         className={cn(
-          'pointer-events-none block h-3.5 w-3.5 rounded-full border border-border-strong bg-surface shadow-sm transition-transform duration-150',
-          checked ? 'translate-x-[18px] border-white/80' : 'translate-x-[2px]'
+          'pointer-events-none block h-3.5 w-3.5 rounded-full border border-white/80 bg-white/95 shadow-sm transition-transform duration-150',
+          checked ? 'translate-x-[18px]' : 'translate-x-[2px]'
         )}
       />
     </RadixSwitch.Root>
@@ -76,7 +76,7 @@ export function TactileCheckbox({
         'flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
         checked === true || checked === 'indeterminate'
           ? 'border-primary bg-primary text-white shadow-xs'
-          : 'border-border-strong bg-white/80 hover:border-primary/70',
+          : 'border-white/85 bg-white/45 ring-1 ring-primary/15 backdrop-blur-sm hover:border-primary/70 hover:bg-white/70',
         className
       )}
     >

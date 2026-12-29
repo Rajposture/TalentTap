@@ -18,7 +18,7 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { CareerTimeline } from '@/components/career/CareerTimeline';
 import { Button } from '@/components/ui/Button';
 import {
@@ -121,6 +121,17 @@ export function ApplicantsTable({
   onSchedule,
 }: ApplicantsTableProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [isScrolledX, setIsScrolledX] = useState(false);
+  const [isScrolledY, setIsScrolledY] = useState(false);
+
+  const handleTableScroll = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const nextX = el.scrollLeft > 2;
+    const nextY = el.scrollTop > 2;
+    setIsScrolledX((prev) => (prev === nextX ? prev : nextX));
+    setIsScrolledY((prev) => (prev === nextY ? prev : nextY));
+  }, []);
 
   const density = useUiStore((s) => s.density);
   const visibleColumns = useUiStore((s) => s.visibleColumns);
@@ -170,7 +181,7 @@ export function ApplicantsTable({
     () => [
       {
         id: 'select',
-        size: 36,
+        size: 44,
         enableHiding: false,
         header: () => <HeaderSelectCell orderedIds={orderedIds} />,
         cell: ({ row }) => (
@@ -183,7 +194,7 @@ export function ApplicantsTable({
       },
       {
         id: 'name',
-        size: 196,
+        size: 228,
         enableHiding: false,
         header: () => renderSortHeader('Name', 'fullName'),
         cell: ({ row }) => {
@@ -191,10 +202,10 @@ export function ApplicantsTable({
           const isReferral = item.application.source === 'TimeTappers Referral';
           const isComparing = compareSet.has(item.application.id);
           return (
-            <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex min-w-0 items-center gap-3">
               <div
                 aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle text-xs font-semibold text-ink"
+                className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full border border-white/85 bg-white/38 text-xs font-semibold text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-sm"
               >
                 {getInitials(item.candidate.fullName)}
               </div>
@@ -206,21 +217,21 @@ export function ApplicantsTable({
                   {item.duplicateCount > 0 ? (
                     <span
                       title={`Also applied to: ${item.duplicateJobTitles.join(', ')}`}
-                      className="inline-flex shrink-0 items-center gap-0.5 rounded-[5px] border border-status-hold-border bg-status-hold-bg px-1 py-0.5 text-[10px] font-semibold text-status-hold-fg"
+                      className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-status-hold-border bg-status-hold-bg px-1.5 py-0.5 text-[10px] font-semibold text-status-hold-fg"
                     >
                       <AlertTriangle className="h-2.5 w-2.5" aria-hidden="true" />
                       <span>Dup</span>
                     </span>
                   ) : null}
                   {isComparing ? (
-                    <span className="inline-flex shrink-0 items-center rounded-[5px] border border-primary-border bg-primary-soft px-1 py-0.5 text-[10px] font-semibold text-primary">
+                    <span className="inline-flex shrink-0 items-center rounded-full border border-primary-border bg-primary-soft px-1.5 py-0.5 text-[10px] font-semibold text-primary">
                       Compare
                     </span>
                   ) : null}
                 </div>
                 <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-ink-secondary">
                   {isReferral && item.application.referrerName ? (
-                    <span className="inline-flex max-w-full items-center gap-1 truncate rounded-[4px] bg-primary-soft px-1.5 py-0.2 font-medium text-primary">
+                    <span className="inline-flex max-w-full items-center gap-1 truncate rounded-full bg-primary-soft/80 px-2 py-0.2 font-medium text-primary">
                       <UserCheck className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
                       <span className="truncate">Ref: {item.application.referrerName}</span>
                     </span>
@@ -238,17 +249,17 @@ export function ApplicantsTable({
       },
       {
         id: 'experience',
-        size: 74,
+        size: 98,
         header: () => renderSortHeader('Experience', 'experience'),
         cell: ({ row }) => (
-          <span className="font-medium text-ink tabular-nums">
+          <span className="whitespace-nowrap font-medium text-ink tabular-nums">
             {formatExperience(row.original.candidate.totalExperienceYears)}
           </span>
         ),
       },
       {
         id: 'currentCompany',
-        size: 118,
+        size: 146,
         header: () => <span>Current company</span>,
         cell: ({ row }) => (
           <span className="block truncate text-ink" title={row.original.candidate.currentCompany}>
@@ -258,7 +269,7 @@ export function ApplicantsTable({
       },
       {
         id: 'designation',
-        size: 134,
+        size: 168,
         header: () => <span>Designation</span>,
         cell: ({ row }) => (
           <span
@@ -271,7 +282,7 @@ export function ApplicantsTable({
       },
       {
         id: 'location',
-        size: 86,
+        size: 112,
         header: () => <span>Location</span>,
         cell: ({ row }) => (
           <span className="block truncate text-ink-secondary">
@@ -281,7 +292,7 @@ export function ApplicantsTable({
       },
       {
         id: 'ctc',
-        size: 100,
+        size: 122,
         header: () => renderSortHeader('CTC (INR LPA)', 'currentCtc'),
         cell: ({ row }) => {
           const { currentCtcLpa, expectedCtcLpa } = row.original.candidate;
@@ -302,7 +313,7 @@ export function ApplicantsTable({
       },
       {
         id: 'tenure',
-        size: 142,
+        size: 176,
         header: () => renderSortHeader('Tenure', 'averageTenure'),
         cell: ({ row }) => (
           <CareerTimeline workHistory={row.original.candidate.workHistory} variant="compact" />
@@ -310,7 +321,7 @@ export function ApplicantsTable({
       },
       {
         id: 'reasonForChange',
-        size: 152,
+        size: 196,
         header: () => <span>Reason for change</span>,
         cell: ({ row }) => (
           <p
@@ -323,13 +334,13 @@ export function ApplicantsTable({
       },
       {
         id: 'status',
-        size: 108,
+        size: 132,
         header: () => renderSortHeader('Status', 'status'),
         cell: ({ row }) => <StatusBadge status={row.original.application.status} />,
       },
       {
         id: 'actions',
-        size: 132,
+        size: 196,
         enableHiding: false,
         header: () => <span className="sr-only">Actions</span>,
         cell: ({ row }) => {
@@ -338,9 +349,9 @@ export function ApplicantsTable({
           const isComparing = compareSet.has(item.application.id);
 
           return (
-            <div className="flex items-center justify-end gap-1">
-              {/* Quick hover/focus decisions */}
-              <div className="flex items-center gap-1 opacity-100 transition-opacity duration-100 xl:opacity-0 xl:group-hover/row:opacity-100 xl:group-focus-within/row:opacity-100">
+            <div className="flex items-center justify-end gap-1.5">
+              {/* Quick hover/focus decisions — cleanly contained inside dedicated 188px Actions column */}
+              <div className="flex shrink-0 items-center gap-1 opacity-100 transition-opacity duration-150 xl:opacity-0 xl:group-hover/row:opacity-100 xl:group-focus-within/row:opacity-100">
                 <Button
                   variant={isShortlisted ? 'subtle' : 'shortlist'}
                   size="iconSm"
@@ -459,7 +470,10 @@ export function ApplicantsTable({
   });
 
   const rows = table.getCoreRowModel().rows;
-  const rowHeight = density === 'compact' ? 58 : 72;
+  const rowHeight = density === 'compact' ? 64 : 78;
+  const totalTableWidth = table
+    .getVisibleLeafColumns()
+    .reduce((sum, col) => sum + col.getSize(), 0);
 
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
@@ -478,13 +492,17 @@ export function ApplicantsTable({
       : 0;
 
   return (
-    <div className="surface-content overflow-hidden rounded-[22px]">
+    <div className="surface-content overflow-hidden rounded-[24px]">
       <div
         ref={scrollContainerRef}
+        onScroll={handleTableScroll}
         className="thin-scrollbar relative max-h-[calc(100dvh-252px)] min-h-[360px] overflow-auto"
       >
-        <table className="w-full border-separate border-spacing-0 text-left text-[13px]">
-          <thead className="sticky top-0 z-20 bg-[#EBF2FA]/85 backdrop-blur-md">
+        <table
+          style={{ minWidth: `${totalTableWidth}px` }}
+          className="w-full table-fixed border-separate border-spacing-0 text-left text-[13px]"
+        >
+          <thead className="sticky top-0 z-20">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
@@ -492,19 +510,30 @@ export function ApplicantsTable({
                   const isSelect = colId === 'select';
                   const isName = colId === 'name';
                   const isActions = colId === 'actions';
+                  const headerGlassBg =
+                    isScrolledY || (isScrolledX && (isSelect || isName))
+                      ? 'bg-[#D6E9FC]/94 backdrop-blur-2xl'
+                      : 'bg-white/22 backdrop-blur-xl';
+
                   return (
                     <th
                       key={header.id}
                       scope="col"
                       style={{
-                        width: header.getSize(),
-                        minWidth: header.getSize(),
+                        width: `${header.getSize()}px`,
+                        minWidth: `${header.getSize()}px`,
+                        maxWidth: `${header.getSize()}px`,
                       }}
                       className={cn(
-                        'border-b border-white/65 bg-[#CFE0F4]/76 px-2.5 py-3 text-xs font-semibold text-ink-secondary whitespace-nowrap backdrop-blur-xl',
-                        isSelect && 'sticky left-0 z-30 bg-[#CFE0F4]/90 px-1.5',
+                        'border-b border-white/60 px-3.5 py-3.5 text-xs font-semibold text-ink-secondary whitespace-nowrap transition-colors duration-150',
+                        headerGlassBg,
+                        isSelect && 'sticky left-0 z-30 px-2',
                         isName &&
-                          'sticky left-[36px] z-30 border-r border-white/55 bg-[#CFE0F4]/90 shadow-[6px_0_16px_-8px_rgba(10,26,48,0.2)]',
+                          cn(
+                            'sticky left-[44px] z-30',
+                            isScrolledX &&
+                              'border-r border-white/65 shadow-[8px_0_18px_-8px_rgba(14,42,78,0.18)]'
+                          ),
                         isActions && 'text-right'
                       )}
                     >
@@ -533,16 +562,18 @@ export function ApplicantsTable({
               const isComparing = compareSet.has(item.application.id);
 
               const rowBg = isOpen
-                ? 'bg-primary-soft/65'
+                ? 'bg-primary-soft/55'
                 : isSelected
-                  ? 'bg-primary-soft/40'
-                  : 'bg-transparent hover:bg-white/32';
+                  ? 'bg-primary-soft/35'
+                  : 'bg-transparent hover:bg-white/28';
 
-              const stickyCellBg = isOpen
-                ? 'bg-[#C8DCF4]/92 backdrop-blur-xl'
-                : isSelected
-                  ? 'bg-[#D2E3F7]/92 backdrop-blur-xl'
-                  : 'bg-[#D6E5F7]/84 backdrop-blur-xl group-hover/row:bg-[#E4EFFB]/92';
+              const stickyCellBg = isScrolledX
+                ? isOpen
+                  ? 'bg-[#C8E1FA]/97 backdrop-blur-3xl'
+                  : isSelected
+                    ? 'bg-[#D0E6FC]/96 backdrop-blur-3xl'
+                    : 'bg-[#D6E9FC]/96 backdrop-blur-3xl group-hover/row:bg-[#E2F0FD]/97'
+                : 'bg-transparent';
 
               return (
                 <ContextMenu key={row.id}>
@@ -568,7 +599,7 @@ export function ApplicantsTable({
                       }}
                       style={{ height: `${rowHeight}px` }}
                       className={cn(
-                        'group/row cursor-pointer transition-colors duration-75 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary',
+                        'group/row cursor-pointer transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary',
                         rowBg,
                         isKeyboardFocused && 'ring-1 ring-inset ring-primary/35'
                       )}
@@ -582,17 +613,20 @@ export function ApplicantsTable({
                           <td
                             key={cell.id}
                             style={{
-                              width: cell.column.getSize(),
-                              maxWidth: cell.column.getSize(),
+                              width: `${cell.column.getSize()}px`,
+                              minWidth: `${cell.column.getSize()}px`,
+                              maxWidth: `${cell.column.getSize()}px`,
                             }}
                             className={cn(
-                              'border-b border-white/45 px-2.5 align-middle',
-                              density === 'compact' ? 'py-2' : 'py-3',
-                              isSelect && cn('sticky left-0 z-10 px-1.5', stickyCellBg),
+                              'border-b border-white/45 px-3.5 align-middle transition-colors duration-150',
+                              density === 'compact' ? 'py-2.5' : 'py-3.5',
+                              isSelect && cn('sticky left-0 z-10 px-2', stickyCellBg),
                               isName &&
                                 cn(
-                                  'sticky left-[36px] z-10 border-r border-white/55 shadow-[4px_0_12px_-6px_rgba(10,26,48,0.16)]',
-                                  stickyCellBg
+                                  'sticky left-[44px] z-10',
+                                  stickyCellBg,
+                                  isScrolledX &&
+                                    'border-r border-white/65 shadow-[8px_0_18px_-8px_rgba(14,42,78,0.16)]'
                                 ),
                               isActions && 'text-right'
                             )}

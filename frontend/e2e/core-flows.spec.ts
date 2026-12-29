@@ -37,6 +37,18 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
       await page.waitForTimeout(250);
       await page.screenshot({ path: `${SCREENSHOT_DIR}/final-table-1440.png` });
 
+      // Verify horizontal scroll + hovered quick actions have zero overlap with Status or Experience
+      const scroller = page.locator('table').locator('..');
+      await scroller.evaluate((el) => {
+        el.scrollLeft = el.scrollWidth;
+      });
+      await page.locator('tbody tr[data-application-id]').first().hover();
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-table-hover-1440.png` });
+      await scroller.evaluate((el) => {
+        el.scrollLeft = 0;
+      });
+
       // Also verify collapsed sidebar has zero logo overlap
       await page.getByLabel('Collapse sidebar').click();
       await page.waitForTimeout(250);
