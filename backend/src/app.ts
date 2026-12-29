@@ -12,9 +12,27 @@ export function createApp(store: BackendStore, options: AppOptions = {}): Expres
   const app = express();
 
   app.use(helmet());
+  const allowedOrigins = options.corsOrigin
+    ? options.corsOrigin
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : null;
+
   app.use(
     cors({
-      origin: options.corsOrigin ? options.corsOrigin.split(',').map((s) => s.trim()) : true,
+      origin: (origin, callback) => {
+        if (!origin || !allowedOrigins) {
+          callback(null, true);
+          return;
+        }
+        const isLocalLoopback = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+        if (isLocalLoopback || allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+        callback(new Error(`Origin ${origin} not allowed by CORS`));
+      },
       credentials: false,
     })
   );

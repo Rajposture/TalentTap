@@ -20,6 +20,13 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
 
     const notifications = page.getByRole('region', { name: /Notifications/i });
 
+    // Ensure clean seeded state when running against live backend API
+    try {
+      await page.request.post('http://127.0.0.1:4000/api/reset');
+    } catch {
+      // Running in localStorage sample-data mode
+    }
+
     // 1. Desktop 1440px — opens directly on Applicants
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/applicants');
@@ -136,10 +143,13 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
     // 10. Insights (lazy-loaded Recharts)
     await page.getByRole('button', { name: 'Insights', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Pipeline insights' })).toBeVisible();
+    await expect(page.getByText('Pipeline velocity')).toBeVisible();
     await expect(page.getByText('Pipeline funnel')).toBeVisible();
     if (SCREENSHOT_DIR) {
-      await page.waitForTimeout(350);
-      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-insights-1440.png` });
+      await page.waitForTimeout(1000);
+      await page.mouse.move(540, 260);
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-insights-1440.png`, fullPage: true });
     }
 
     // 11. Command Palette -> CSV Import wizard

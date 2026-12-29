@@ -17,6 +17,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/Primitives';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import type { EnrichedApplication } from '@/domain/models';
 import { formatCtcLpa, formatExperience, formatNoticePeriod } from '@/domain/selectors';
@@ -151,9 +152,10 @@ export function CompareView({
           )}
         >
           {selectedItems.map((item) => (
-            <article
+            <SpotlightCard
+              as="article"
               key={item.application.id}
-              className="surface-content flex flex-col justify-between gap-4 rounded-[14px] p-4"
+              className="flex flex-col justify-between gap-4 rounded-[16px] p-4"
             >
               <div className="flex flex-col gap-4">
                 {/* Header */}
@@ -311,7 +313,7 @@ export function CompareView({
                   <span>Reject</span>
                 </Button>
               </div>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
       )}

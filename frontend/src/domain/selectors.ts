@@ -1,4 +1,4 @@
-import { differenceInHours, parseISO } from 'date-fns';
+import { differenceInHours, format, parseISO, subDays } from 'date-fns';
 import {
   APPLICATION_STATUS_ORDER,
   type ApplicationSource,
@@ -364,6 +364,14 @@ export interface StageTimeDatum {
   count: number;
 }
 
+export interface ActivityVelocityDatum {
+  dateKey: string;
+  label: string;
+  applied: number;
+  progressed: number;
+  referrals: number;
+}
+
 export function computeInsights(
   items: readonly EnrichedApplication[],
   jobId: string,
@@ -373,9 +381,11 @@ export function computeInsights(
   progressedRate: number;
   referralShare: number;
   scheduledCount: number;
+  avgDecisionDays: number;
   funnel: FunnelDatum[];
   sources: SourceDatum[];
   stageTime: StageTimeDatum[];
+  velocity: ActivityVelocityDatum[];
 } {
   const scoped = jobId === 'all' ? items : items.filter((item) => item.application.jobId === jobId);
   const total = scoped.length;
@@ -450,13 +460,62 @@ export function computeInsights(
     return { stage, label: stageLabels[stage], avgDays, count: list.length };
   });
 
+  // Build 14-day daily application & progression spline velocity curve from real timestamps
+  const velocityMap = new Map<string, ActivityVelocityDatum>();
+  const velocityOrder: string[] = [];
+  for (let offset = 13; offset >= 0; offset -= 1) {
+    const day = subDays(now, offset);
+    const dateKey = format(day, 'yyyy-MM-dd');
+    velocityOrder.push(dateKey);
+    velocityMap.set(dateKey, {
+      dateKey,
+      label: format(day, 'dd MMM'),
+      applied: 0,
+      progressed: 0,
+      referrals: 0,
+    });
+  }
+
+  for (const item of scoped) {
+    const appliedKey = format(parseISO(item.application.appliedAt), 'yyyy-MM-dd');
+    const appliedBucket = velocityMap.get(appliedKey);
+    if (appliedBucket) {
+      appliedBucket.applied += 1;
+      if (item.application.source === 'TimeTappers Referral') {
+        appliedBucket.referrals += 1;
+      }
+    }
+
+    if (item.application.status === 'shortlisted' || item.application.status === 'scheduled') {
+      const stageKey = format(parseISO(item.application.stageChangedAt), 'yyyy-MM-dd');
+      const stageBucket = velocityMap.get(stageKey);
+      if (stageBucket) {
+        stageBucket.progressed += 1;
+      }
+    }
+  }
+
+  const velocity = velocityOrder
+    .map((k) => velocityMap.get(k))
+    .filter((d): d is ActivityVelocityDatum => Boolean(d));
+
+  const nonZeroStages = stageTime.filter((s) => s.count > 0);
+  const avgDecisionDays =
+    nonZeroStages.length === 0
+      ? 0
+      : Number(
+          (nonZeroStages.reduce((sum, s) => sum + s.avgDays, 0) / nonZeroStages.length).toFixed(1)
+        );
+
   return {
     total,
     progressedRate: total === 0 ? 0 : Math.round((progressedTotal / total) * 100),
     referralShare: total === 0 ? 0 : Math.round((referralCount / total) * 100),
     scheduledCount: byStatus.get('scheduled')?.length ?? 0,
+    avgDecisionDays,
     funnel,
     sources,
     stageTime,
+    velocity,
   };
 }

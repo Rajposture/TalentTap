@@ -22,6 +22,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/Primitives';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import {
   APPLICATION_STATUS_ORDER,
@@ -53,9 +54,9 @@ function BoardCardContent({
   onMoveStage?: (item: EnrichedApplication, targetStage: ApplicationStatus) => void;
 }) {
   return (
-    <div
+    <SpotlightCard
       className={cn(
-        'surface-content flex flex-col gap-2 rounded-[12px] p-3 text-left transition-shadow',
+        'flex flex-col gap-2 rounded-[13px] p-3 text-left',
         isOverlay && 'rotate-[0.8deg] shadow-xl ring-2 ring-primary/35'
       )}
     >
@@ -138,7 +139,7 @@ function BoardCardContent({
       ) : null}
 
       <CareerTimeline workHistory={item.candidate.workHistory} variant="compact" />
-    </div>
+    </SpotlightCard>
   );
 }
 

@@ -25,6 +25,7 @@ import { useEffect, useRef, useState, ViewTransition } from 'react';
 import { CareerTimeline } from '@/components/career/CareerTimeline';
 import { Button } from '@/components/ui/Button';
 import { GlassSurface } from '@/components/ui/GlassSurface';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import type { Activity, EnrichedApplication } from '@/domain/models';
 import { formatCtcLpa, formatExperience, formatNoticePeriod } from '@/domain/selectors';
@@ -312,20 +313,20 @@ export function CandidateDrawer({
                 Snapshot
               </h2>
               <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <div className="rounded-[10px] border border-border bg-surface-subtle p-2.5">
-                  <dt className="text-[11px] text-ink-secondary">Experience</dt>
+                <SpotlightCard tone="subtle" className="rounded-[12px] p-2.5">
+                  <dt className="text-[11px] font-medium text-ink-secondary">Experience</dt>
                   <dd className="mt-0.5 text-sm font-semibold text-ink tabular-nums">
                     {formatExperience(item.candidate.totalExperienceYears)}
                   </dd>
-                </div>
-                <div className="rounded-[10px] border border-border bg-surface-subtle p-2.5">
-                  <dt className="text-[11px] text-ink-secondary">Current CTC</dt>
+                </SpotlightCard>
+                <SpotlightCard tone="subtle" className="rounded-[12px] p-2.5">
+                  <dt className="text-[11px] font-medium text-ink-secondary">Current CTC</dt>
                   <dd className="mt-0.5 text-sm font-semibold text-ink tabular-nums">
                     {hideSensitiveDetails ? 'Hidden' : formatCtcLpa(item.candidate.currentCtcLpa)}
                   </dd>
-                </div>
-                <div className="rounded-[10px] border border-border bg-surface-subtle p-2.5">
-                  <dt className="text-[11px] text-ink-secondary">Expected CTC</dt>
+                </SpotlightCard>
+                <SpotlightCard tone="subtle" className="rounded-[12px] p-2.5">
+                  <dt className="text-[11px] font-medium text-ink-secondary">Expected CTC</dt>
                   <dd className="mt-0.5 text-sm font-semibold text-ink tabular-nums">
                     {hideSensitiveDetails ? (
                       'Hidden'
@@ -344,13 +345,13 @@ export function CandidateDrawer({
                       </>
                     )}
                   </dd>
-                </div>
-                <div className="rounded-[10px] border border-border bg-surface-subtle p-2.5">
-                  <dt className="text-[11px] text-ink-secondary">Notice period</dt>
+                </SpotlightCard>
+                <SpotlightCard tone="subtle" className="rounded-[12px] p-2.5">
+                  <dt className="text-[11px] font-medium text-ink-secondary">Notice period</dt>
                   <dd className="mt-0.5 text-sm font-semibold text-ink tabular-nums">
                     {formatNoticePeriod(item.candidate.noticePeriodDays)}
                   </dd>
-                </div>
+                </SpotlightCard>
               </dl>
             </section>
 

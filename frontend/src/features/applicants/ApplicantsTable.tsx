@@ -539,9 +539,9 @@ export function ApplicantsTable({
                   : 'bg-surface hover:bg-surface-subtle';
 
               const stickyCellBg = isOpen
-                ? 'bg-[#E8F1FE]'
+                ? 'bg-[#DCE8F5]'
                 : isSelected
-                  ? 'bg-[#F2F7FF]'
+                  ? 'bg-[#EAF1FA]'
                   : 'bg-surface group-hover/row:bg-surface-subtle';
 
               return (

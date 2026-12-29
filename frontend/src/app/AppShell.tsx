@@ -115,18 +115,22 @@ export function AppShell({
             className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[16px] p-3"
           >
             <div className="flex min-h-0 flex-1 flex-col gap-5">
-              {/* Brand header */}
+              {/* Brand header with custom TalentTap emblem */}
               <div className="flex items-center justify-between gap-2 px-1">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-primary text-white shadow-xs">
-                    <span className="text-sm font-bold tracking-tight">T</span>
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[11px] border border-border/90 bg-white p-0.5 shadow-xs">
+                    <img
+                      src="/logo.png"
+                      alt="TalentTap logo"
+                      className="h-full w-full object-contain"
+                    />
                   </div>
                   {!sidebarCollapsed ? (
                     <div className="min-w-0">
-                      <div className="truncate text-[15px] font-semibold tracking-tight text-ink">
+                      <div className="truncate text-[15px] font-semibold tracking-[-0.022em] text-ink">
                         TalentTap
                       </div>
-                      <div className="truncate text-[11px] text-ink-secondary">
+                      <div className="truncate text-[11px] font-medium text-ink-secondary">
                         TimeTappers Recruiting
                       </div>
                     </div>
@@ -323,8 +327,12 @@ export function AppShell({
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 {/* Mobile Brand + Job Dropdown */}
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-primary text-xs font-bold text-white lg:hidden">
-                  T
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-border/90 bg-white p-0.5 shadow-xs lg:hidden">
+                  <img
+                    src="/logo.png"
+                    alt="TalentTap logo"
+                    className="h-full w-full object-contain"
+                  />
                 </div>
 
                 <div className="min-w-0">
@@ -364,7 +372,7 @@ export function AppShell({
                     </div>
 
                     {/* Desktop Opening Title */}
-                    <h1 className="hidden truncate text-[17px] font-semibold tracking-tight text-ink lg:block">
+                    <h1 className="hidden truncate text-[18px] font-semibold tracking-[-0.025em] text-ink lg:block">
                       {activeJob ? activeJob.title : 'All job openings'}
                     </h1>
 

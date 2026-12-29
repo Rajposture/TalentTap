@@ -12,10 +12,10 @@ export interface CareerTimelineProps {
 }
 
 const SEGMENT_TONES = [
-  'bg-slate-400 hover:bg-slate-500',
-  'bg-slate-500 hover:bg-slate-600',
-  'bg-blue-400 hover:bg-blue-500',
-  'bg-blue-500 hover:bg-blue-600',
+  'bg-[#B5C6DA] hover:bg-[#9CB4D0]',
+  'bg-[#7E9BBD] hover:bg-[#6688B0]',
+  'bg-[#4E74A0] hover:bg-[#3F638E]',
+  'bg-[#2C5582] hover:bg-[#244A75]',
 ] as const;
 
 function SegmentBar({
@@ -31,7 +31,7 @@ function SegmentBar({
 }) {
   const isSelected = activeId === segment.item.id;
   const toneClass = segment.isCurrent
-    ? 'bg-primary hover:bg-primary-hover'
+    ? 'bg-[#14243A] hover:bg-[#244A75]'
     : (SEGMENT_TONES[segment.toneIndex] ?? SEGMENT_TONES[0]);
 
   return (

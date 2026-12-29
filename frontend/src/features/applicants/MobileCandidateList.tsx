@@ -68,7 +68,7 @@ function SwipeableCandidateCard({
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.28}
         onDragEnd={handleDragEnd}
-        className="surface-content relative rounded-[14px] p-3.5"
+        className="surface-content gold-spotlight relative rounded-[15px] p-3.5"
       >
         <button
           type="button"

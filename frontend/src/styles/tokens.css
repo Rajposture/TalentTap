@@ -1,72 +1,81 @@
 @theme {
-  /* Core palette — White & Blue */
-  --color-canvas: #f5f7fa;
+  /* Executive Palette — Navy + Platinum + Ice Blue + Champagne Gold micro-accent */
+  --color-canvas: #f1f4f8;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f8fafc;
-  --color-surface-inset: #eef2f7;
-  --color-ink: #0f1b2d;
-  --color-ink-secondary: #526079;
-  --color-ink-muted: #64748b;
-  --color-primary: #1d4ed8;
-  --color-primary-hover: #1e40af;
-  --color-primary-soft: #eff6ff;
-  --color-primary-border: #bfdbfe;
-  --color-border: #d9e0ea;
-  --color-border-strong: #b8c4d4;
+  --color-surface-subtle: #f7f9fc;
+  --color-surface-inset: #e7edf5;
+  --color-ice: #dce8f5;
+  --color-ink: #14243a;
+  --color-ink-secondary: #43556d;
+  --color-ink-muted: #5f728b;
+  --color-primary: #244a75;
+  --color-primary-hover: #1a3759;
+  --color-primary-soft: #dce8f5;
+  --color-primary-border: #b8cee6;
+  --color-border: #d5dfec;
+  --color-border-strong: #b4c3d6;
+  --color-gold-accent: #d4a12a;
+  --color-gold-soft: #fdf8e8;
 
-  /* Status tokens (always paired with icon + text) */
-  --color-status-new-fg: #334155;
-  --color-status-new-bg: #f1f5f9;
-  --color-status-new-border: #cbd5e1;
+  /* Status tokens — refined executive tones, WCAG AA/AAA contrast (always paired with icon + text) */
+  --color-status-new-fg: #2c3e55;
+  --color-status-new-bg: #eef2f7;
+  --color-status-new-border: #c6d2e1;
 
-  --color-status-shortlisted-fg: #15803d;
-  --color-status-shortlisted-bg: #ecfdf5;
-  --color-status-shortlisted-border: #a7f3d0;
+  --color-status-shortlisted-fg: #116635;
+  --color-status-shortlisted-bg: #e9f7ef;
+  --color-status-shortlisted-border: #a7dfc0;
 
-  --color-status-hold-fg: #b45309;
-  --color-status-hold-bg: #fffbeb;
-  --color-status-hold-border: #fde68a;
+  --color-status-hold-fg: #9a5508;
+  --color-status-hold-bg: #fef6e6;
+  --color-status-hold-border: #f5d598;
 
-  --color-status-scheduled-fg: #1d4ed8;
-  --color-status-scheduled-bg: #eff6ff;
-  --color-status-scheduled-border: #bfdbfe;
+  --color-status-scheduled-fg: #1d436e;
+  --color-status-scheduled-bg: #dce8f5;
+  --color-status-scheduled-border: #afc8e4;
 
-  --color-status-rejected-fg: #b91c1c;
-  --color-status-rejected-bg: #fef2f2;
-  --color-status-rejected-border: #fecaca;
+  --color-status-rejected-fg: #a31d24;
+  --color-status-rejected-bg: #fdeeef;
+  --color-status-rejected-border: #f3bfc2;
 
-  /* Typography */
+  /* Apple SF Pro Typography Stack with Inter fallback */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
   --font-display:
     -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
 
-  /* Concentric radii (4/8px rhythm) */
-  --radius-outer: 1rem;
-  --radius-card: 0.75rem;
-  --radius-control: 0.5rem;
-  --radius-badge: 0.375rem;
+  /* Concentric Apple-style corner radii */
+  --radius-outer: 1.125rem;
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+  --radius-badge: 0.4375rem;
 
-  /* Shadows */
-  --shadow-content: 0 1px 2px rgba(15, 27, 45, 0.05), 0 1px 1px rgba(15, 27, 45, 0.03);
-  --shadow-glass: 0 10px 30px -10px rgba(15, 27, 45, 0.14), 0 1px 3px rgba(15, 27, 45, 0.06);
+  /* Calibrated Elevation Shadows (Midnight Navy tinted for executive depth) */
+  --shadow-content: 0 1px 2px rgba(20, 36, 58, 0.05), 0 4px 14px -6px rgba(20, 36, 58, 0.06);
+  --shadow-glass: 0 12px 34px -12px rgba(20, 36, 58, 0.16), 0 2px 6px rgba(20, 36, 58, 0.05);
   --shadow-tactile:
-    0 1px 2px rgba(15, 27, 45, 0.09), 0 2px 6px -2px rgba(15, 27, 45, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 1px 2px rgba(20, 36, 58, 0.09), 0 2px 6px -2px rgba(20, 36, 58, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
   --shadow-tactile-pressed:
-    inset 0 1.5px 3px rgba(15, 27, 45, 0.14), inset 0 1px 1px rgba(15, 27, 45, 0.08);
+    inset 0 1.5px 3px rgba(20, 36, 58, 0.15), inset 0 1px 1px rgba(20, 36, 58, 0.08);
   --shadow-tactile-track:
-    inset 0 1.5px 3px rgba(15, 27, 45, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+    inset 0 1.5px 3px rgba(20, 36, 58, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.92);
 }
 
 :root {
   color-scheme: light;
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-bg-strong: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(217, 224, 234, 0.85);
-  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 27, 45, 0.05);
-  --glass-blur: 18px;
-  --glass-saturate: 180%;
-  --focus-ring-color: #1d4ed8;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-outline: rgba(20, 36, 58, 0.09);
+  --glass-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(20, 36, 58, 0.05),
+    0 0 0 1px rgba(20, 36, 58, 0.07);
+  --glass-blur: 24px;
+  --glass-saturate: 195%;
+  --focus-ring-color: #244a75;
+  --gold-glow-inner: rgba(245, 198, 76, 0.22);
+  --gold-glow-mid: rgba(234, 179, 8, 0.09);
+  --gold-border-glint: rgba(212, 161, 42, 0.45);
 }
