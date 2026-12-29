@@ -150,7 +150,7 @@ export const useUiStore = create<UiPreferencesState>()(
       setCsvImportOpen: (csvImportOpen) => set({ csvImportOpen }),
     }),
     {
-      name: 'talenttap.ui.v1',
+      name: 'talenttap.ui.v2',
       partialize: (state) => ({
         reducedTransparency: state.reducedTransparency,
         highContrast: state.highContrast,

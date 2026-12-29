@@ -11,9 +11,9 @@ const buttonVariants = cva(
         tactile: 'tactile-control text-ink',
         primary: 'tactile-control-primary text-white',
         subtle:
-          'bg-white/55 text-ink border border-white/80 ring-1 ring-primary/10 backdrop-blur-md shadow-xs hover:bg-white/80 active:translate-y-[0.5px] transition-all duration-120',
+          'bg-white/34 text-ink border border-white/75 ring-1 ring-primary/10 backdrop-blur-md shadow-xs hover:bg-white/58 active:translate-y-[0.5px] transition-all duration-120',
         ghost:
-          'bg-transparent text-ink-secondary border border-transparent hover:bg-white/55 hover:text-ink active:bg-white/75 transition-all duration-120',
+          'bg-transparent text-ink-secondary border border-transparent hover:bg-white/38 hover:text-ink active:bg-white/55 transition-all duration-120',
         danger:
           'bg-status-rejected-bg text-status-rejected-fg border border-status-rejected-border shadow-xs hover:bg-red-100/90 active:translate-y-[0.5px] transition-all duration-120',
         dangerSolid:

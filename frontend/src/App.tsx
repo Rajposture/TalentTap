@@ -34,7 +34,17 @@ export function App() {
             style={{ pointerEvents: 'auto', zIndex: 100 }}
             toastOptions={{
               className:
-                'glass-surface glass-surface-strong pointer-events-auto max-w-[calc(100vw-24px)] text-ink rounded-[16px]',
+                'glass-surface glass-surface-strong pointer-events-auto max-w-[calc(100vw-24px)] text-ink rounded-[18px]',
+              style: {
+                background:
+                  'linear-gradient(145deg, rgba(255, 255, 255, 0.54) 0%, rgba(226, 240, 255, 0.36) 100%)',
+                backdropFilter: 'blur(32px) saturate(215%)',
+                WebkitBackdropFilter: 'blur(32px) saturate(215%)',
+                border: '1px solid rgba(255, 255, 255, 0.85)',
+                color: '#0A1628',
+                boxShadow:
+                  '0 22px 48px -16px rgba(10, 26, 48, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.94)',
+              },
             }}
           />
         </QueryClientProvider>

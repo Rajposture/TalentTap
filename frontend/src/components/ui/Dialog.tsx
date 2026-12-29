@@ -44,8 +44,8 @@ export function ModalDialog({
           )}
         >
           <div className="glass-surface glass-surface-strong glass-rim flex max-h-[90dvh] flex-col overflow-hidden rounded-[24px]">
-            {/* Translucent crystal modal header */}
-            <div className="flex items-start justify-between gap-4 border-b border-white/65 bg-white/35 px-6 py-4 backdrop-blur-md">
+            {/* Water-clear translucent modal header */}
+            <div className="flex items-start justify-between gap-4 border-b border-white/55 bg-white/18 px-6 py-4 backdrop-blur-md">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <RadixDialog.Title className="text-base font-semibold tracking-tight text-ink">
@@ -69,7 +69,7 @@ export function ModalDialog({
             <div className="thin-scrollbar flex-1 overflow-y-auto px-6 py-4">{children}</div>
 
             {footer ? (
-              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-white/65 bg-white/35 px-6 py-3.5 backdrop-blur-md">
+              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-white/55 bg-white/18 px-6 py-3.5 backdrop-blur-md">
                 {footer}
               </div>
             ) : null}

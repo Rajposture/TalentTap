@@ -501,10 +501,10 @@ export function ApplicantsTable({
                         minWidth: header.getSize(),
                       }}
                       className={cn(
-                        'border-b border-white/80 bg-[#EBF2FA]/85 px-2.5 py-3 text-xs font-semibold text-ink-secondary whitespace-nowrap backdrop-blur-md',
-                        isSelect && 'sticky left-0 z-30 bg-[#EBF2FA]/95 px-1.5',
+                        'border-b border-white/65 bg-[#CFE0F4]/76 px-2.5 py-3 text-xs font-semibold text-ink-secondary whitespace-nowrap backdrop-blur-xl',
+                        isSelect && 'sticky left-0 z-30 bg-[#CFE0F4]/90 px-1.5',
                         isName &&
-                          'sticky left-[36px] z-30 border-r border-border/70 bg-[#EBF2FA]/95 shadow-[6px_0_14px_-8px_rgba(11,25,44,0.18)]',
+                          'sticky left-[36px] z-30 border-r border-white/55 bg-[#CFE0F4]/90 shadow-[6px_0_16px_-8px_rgba(10,26,48,0.2)]',
                         isActions && 'text-right'
                       )}
                     >
@@ -533,16 +533,16 @@ export function ApplicantsTable({
               const isComparing = compareSet.has(item.application.id);
 
               const rowBg = isOpen
-                ? 'bg-primary-soft/75'
+                ? 'bg-primary-soft/65'
                 : isSelected
-                  ? 'bg-primary-soft/45'
-                  : 'bg-white/38 hover:bg-white/75';
+                  ? 'bg-primary-soft/40'
+                  : 'bg-transparent hover:bg-white/32';
 
               const stickyCellBg = isOpen
-                ? 'bg-[#D7E6F7]/95'
+                ? 'bg-[#C8DCF4]/92 backdrop-blur-xl'
                 : isSelected
-                  ? 'bg-[#E5EFFA]/95'
-                  : 'bg-[#F0F5FB]/92 group-hover/row:bg-white/95';
+                  ? 'bg-[#D2E3F7]/92 backdrop-blur-xl'
+                  : 'bg-[#D6E5F7]/84 backdrop-blur-xl group-hover/row:bg-[#E4EFFB]/92';
 
               return (
                 <ContextMenu key={row.id}>
@@ -586,12 +586,12 @@ export function ApplicantsTable({
                               maxWidth: cell.column.getSize(),
                             }}
                             className={cn(
-                              'border-b border-border/75 px-2.5 align-middle',
+                              'border-b border-white/45 px-2.5 align-middle',
                               density === 'compact' ? 'py-2' : 'py-3',
                               isSelect && cn('sticky left-0 z-10 px-1.5', stickyCellBg),
                               isName &&
                                 cn(
-                                  'sticky left-[36px] z-10 border-r border-border/75 shadow-[4px_0_8px_-6px_rgba(15,27,45,0.12)]',
+                                  'sticky left-[36px] z-10 border-r border-white/55 shadow-[4px_0_12px_-6px_rgba(10,26,48,0.16)]',
                                   stickyCellBg
                                 ),
                               isActions && 'text-right'

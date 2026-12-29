@@ -386,7 +386,7 @@ export function CandidateDrawer({
                     href={item.candidate.resumeUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-[10px] border border-white/85 bg-white/70 px-2.5 py-1 text-xs font-medium text-ink shadow-2xs transition-colors hover:border-primary hover:bg-white/90 hover:text-primary"
+                    className="inline-flex items-center gap-1 rounded-[10px] border border-white/75 bg-white/34 px-2.5 py-1 text-xs font-medium text-ink shadow-2xs backdrop-blur-sm transition-colors hover:border-primary hover:bg-white/60 hover:text-primary"
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Resume</span>
@@ -397,7 +397,7 @@ export function CandidateDrawer({
                       href={item.candidate.portfolioUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-[10px] border border-white/85 bg-white/70 px-2.5 py-1 text-xs font-medium text-ink shadow-2xs transition-colors hover:border-primary hover:bg-white/90 hover:text-primary"
+                      className="inline-flex items-center gap-1 rounded-[10px] border border-white/75 bg-white/34 px-2.5 py-1 text-xs font-medium text-ink shadow-2xs backdrop-blur-sm transition-colors hover:border-primary hover:bg-white/60 hover:text-primary"
                     >
                       <span>Portfolio</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -434,7 +434,7 @@ export function CandidateDrawer({
                 {item.candidate.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-white/85 bg-white/65 px-3 py-1 text-xs font-medium text-ink shadow-2xs"
+                    className="rounded-full border border-white/75 bg-white/34 px-3 py-1 text-xs font-medium text-ink shadow-2xs backdrop-blur-sm"
                   >
                     {skill}
                   </span>
@@ -455,7 +455,7 @@ export function CandidateDrawer({
                     {[...item.candidate.workHistory].reverse().map((role) => (
                       <li key={role.id} className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-start gap-2.5">
-                          <div className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] border border-white/80 bg-white/70 text-ink-secondary">
+                          <div className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] border border-white/70 bg-white/38 text-ink-secondary">
                             <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
@@ -521,7 +521,7 @@ export function CandidateDrawer({
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}
                 placeholder="Add structured observations, interview focus areas, or follow-up questions. Notes autosave."
-                className="crystal-well w-full rounded-[14px] px-3.5 py-2.5 text-[13px] leading-relaxed text-ink placeholder:text-ink-muted transition-colors focus:border-primary focus:bg-white/92 focus:outline-none"
+                className="crystal-well w-full rounded-[14px] px-3.5 py-2.5 text-[13px] leading-relaxed text-ink placeholder:text-ink-muted transition-colors focus:border-primary focus:bg-white/60 focus:outline-none"
               />
             </section>
 

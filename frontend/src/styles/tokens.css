@@ -1,42 +1,42 @@
 @theme {
-  /* Executive Crystal Palette — Midnight Navy + Platinum Crystal + Muted Ice Steel */
-  --color-canvas: #dce5f2;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #eff4fa;
-  --color-surface-inset: #d5e0ee;
-  --color-ice: #dce8f5;
-  --color-ink: #0b192c;
-  --color-ink-secondary: #344760;
-  --color-ink-muted: #526680;
-  --color-primary: #1e446e;
-  --color-primary-hover: #153354;
-  --color-primary-soft: #d7e6f7;
-  --color-primary-border: #a4c0e0;
-  --color-border: #bfcfdf;
-  --color-border-strong: #96aecb;
+  /* Executive Water-Crystal Palette — Midnight Navy + Luminous Aqua Glass */
+  --color-canvas: #c5daf2;
+  --color-surface: rgba(255, 255, 255, 0.44);
+  --color-surface-subtle: rgba(232, 243, 255, 0.34);
+  --color-surface-inset: rgba(196, 218, 244, 0.42);
+  --color-ice: rgba(212, 231, 252, 0.7);
+  --color-ink: #0a1628;
+  --color-ink-secondary: #2c415c;
+  --color-ink-muted: #4b6280;
+  --color-primary: #1c4470;
+  --color-primary-hover: #133154;
+  --color-primary-soft: rgba(206, 227, 250, 0.72);
+  --color-primary-border: rgba(140, 178, 220, 0.85);
+  --color-border: rgba(164, 192, 222, 0.65);
+  --color-border-strong: rgba(128, 160, 196, 0.75);
   --color-gold-accent: #b88920;
-  --color-gold-soft: #fbf4e2;
+  --color-gold-soft: rgba(252, 242, 214, 0.78);
 
-  /* Status tokens — refined crystal-tinted executive pills (always color + icon + text) */
-  --color-status-new-fg: #1f3249;
-  --color-status-new-bg: rgba(232, 240, 249, 0.84);
-  --color-status-new-border: #b7c9de;
+  /* Status tokens — translucent liquid-glass pills (always color + icon + text) */
+  --color-status-new-fg: #182b44;
+  --color-status-new-bg: rgba(236, 244, 254, 0.56);
+  --color-status-new-border: rgba(255, 255, 255, 0.78);
 
-  --color-status-shortlisted-fg: #0c5a2d;
-  --color-status-shortlisted-bg: rgba(226, 244, 233, 0.86);
-  --color-status-shortlisted-border: #90d0ac;
+  --color-status-shortlisted-fg: #0b562a;
+  --color-status-shortlisted-bg: rgba(216, 245, 228, 0.62);
+  --color-status-shortlisted-border: rgba(134, 206, 166, 0.78);
 
-  --color-status-hold-fg: #874905;
-  --color-status-hold-bg: rgba(253, 242, 219, 0.88);
-  --color-status-hold-border: #e8c074;
+  --color-status-hold-fg: #824504;
+  --color-status-hold-bg: rgba(254, 240, 210, 0.66);
+  --color-status-hold-border: rgba(232, 190, 112, 0.8);
 
-  --color-status-scheduled-fg: #163a63;
-  --color-status-scheduled-bg: rgba(214, 230, 248, 0.88);
-  --color-status-scheduled-border: #97b8dd;
+  --color-status-scheduled-fg: #143760;
+  --color-status-scheduled-bg: rgba(206, 227, 252, 0.64);
+  --color-status-scheduled-border: rgba(142, 180, 222, 0.8);
 
-  --color-status-rejected-fg: #941920;
-  --color-status-rejected-bg: rgba(252, 232, 236, 0.88);
-  --color-status-rejected-border: #ebaab0;
+  --color-status-rejected-fg: #8f181f;
+  --color-status-rejected-bg: rgba(252, 226, 232, 0.64);
+  --color-status-rejected-border: rgba(235, 162, 170, 0.8);
 
   /* Executive Typography */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
@@ -68,21 +68,21 @@
 
 :root {
   color-scheme: light;
-  /* Optical iOS Crystal Liquid Glass tokens */
-  --glass-bg: rgba(255, 255, 255, 0.44);
-  --glass-bg-strong: rgba(255, 255, 255, 0.58);
-  --glass-border: rgba(255, 255, 255, 0.86);
+  /* Pure Liquid Water Glass tokens */
+  --glass-bg: rgba(242, 249, 255, 0.28);
+  --glass-bg-strong: rgba(244, 250, 255, 0.46);
+  --glass-border: rgba(255, 255, 255, 0.78);
   --glass-rim:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 1.5px 0 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1.5px 0 rgba(22, 54, 92, 0.14),
-    inset -1px 0 0 rgba(22, 54, 92, 0.06),
-    0 0 0 1px rgba(22, 54, 92, 0.09);
-  --glass-blur: 34px;
-  --glass-saturate: 220%;
-  --focus-ring-color: #1e446e;
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1.5px 2px rgba(84, 134, 196, 0.24),
+    inset -1px 0 0 rgba(84, 134, 196, 0.1),
+    0 0 0 1px rgba(18, 48, 86, 0.08);
+  --glass-blur: 28px;
+  --glass-saturate: 215%;
+  --focus-ring-color: #1c4470;
   /* Understated brushed-champagne crystal glint */
-  --gold-glow-inner: rgba(226, 184, 82, 0.15);
+  --gold-glow-inner: rgba(226, 184, 82, 0.16);
   --gold-glow-mid: rgba(204, 160, 58, 0.055);
   --gold-border-glint: rgba(190, 144, 38, 0.48);
 }

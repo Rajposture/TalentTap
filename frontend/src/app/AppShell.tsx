@@ -336,7 +336,7 @@ export function AppShell({
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 {/* Mobile Brand + Job Dropdown */}
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-border/90 bg-white p-0.5 shadow-xs lg:hidden">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-border/90 bg-white/50 p-0.5 shadow-xs backdrop-blur-sm lg:hidden">
                   <img
                     src="/logo.png"
                     alt="TalentTap logo"

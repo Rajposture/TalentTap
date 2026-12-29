@@ -16,24 +16,35 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    /* Sculpted Executive Platinum + Crystal Ice-Steel ambient depth for optical refraction across every pane */
-    background-color: #d4e0ef;
+    /* Serene iOS 26 / macOS Tahoe aquatic light-caustic backdrop so water-clear glass panes genuinely refract depth */
+    background-color: #c5daf2;
     background-image:
       radial-gradient(
-        ellipse 68% 56% at 4% 0%,
-        rgba(146, 178, 218, 0.82) 0%,
-        rgba(188, 209, 236, 0.42) 44%,
+        ellipse 66% 54% at 6% 4%,
+        rgba(124, 168, 224, 0.88) 0%,
+        rgba(176, 208, 244, 0.48) 42%,
         transparent 74%
       ),
       radial-gradient(
-        ellipse 62% 54% at 96% 6%,
-        rgba(138, 170, 212, 0.76) 0%,
-        rgba(196, 214, 238, 0.38) 48%,
+        ellipse 62% 52% at 94% 10%,
+        rgba(116, 162, 220, 0.82) 0%,
+        rgba(182, 212, 246, 0.42) 46%,
+        transparent 74%
+      ),
+      radial-gradient(
+        ellipse 58% 46% at 52% 96%,
+        rgba(130, 174, 226, 0.78) 0%,
+        rgba(184, 212, 244, 0.36) 50%,
         transparent 76%
       ),
-      radial-gradient(ellipse 56% 48% at 52% 100%, rgba(154, 182, 218, 0.64) 0%, transparent 72%),
-      radial-gradient(ellipse 40% 34% at 32% 46%, rgba(255, 255, 255, 0.48) 0%, transparent 66%),
-      linear-gradient(150deg, #e1eaf5 0%, #cfddf0 48%, #dfe8f4 100%);
+      radial-gradient(ellipse 46% 36% at 28% 48%, rgba(240, 248, 255, 0.68) 0%, transparent 66%),
+      radial-gradient(
+        ellipse 38% 30% at 76% 60%,
+        rgba(214, 232, 254, 0.54) 0%,
+        rgba(242, 224, 184, 0.16) 45%,
+        transparent 72%
+      ),
+      linear-gradient(148deg, #d7e6f7 0%, #bfd5ee 48%, #d4e4f6 100%);
     background-attachment: fixed;
     color: var(--color-ink);
   }
@@ -62,59 +73,57 @@
 
 @layer components {
   /* ============================================================
-   Layer 1: Luminous Crystal Content Sheet (Table Shell, Cards, Modals)
-   Translucent iOS optical crystal with crisp specular bevel, subtle
-   internal refraction luster, and deep executive elevation shadow.
-   Keeps #0B192C text above WCAG AAA contrast while eliminating harsh flat white.
-   ============================================================ */
+     Layer 1: Water-Clear Liquid Content Sheet (Table Shell, Cards, Insights)
+     Transparent like clear iOS water-glass with crisp meniscus light bevel,
+     zero milky white opacity, and >10:1 navy ink readability.
+     ============================================================ */
   .surface-content {
-    background-color: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.88);
+    background-color: rgba(246, 251, 255, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.78);
     box-shadow:
       var(--shadow-content),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-      inset 0 -1px 0 rgba(22, 54, 92, 0.1),
-      0 0 0 1px rgba(22, 54, 92, 0.08);
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+      inset 0 -1.5px 2px rgba(96, 146, 206, 0.22),
+      0 0 0 1px rgba(18, 48, 86, 0.08);
   }
 
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .surface-content {
       background: linear-gradient(
-        152deg,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(246, 250, 255, 0.64) 50%,
-        rgba(235, 243, 253, 0.7) 100%
+        150deg,
+        rgba(255, 255, 255, 0.44) 0%,
+        rgba(232, 243, 255, 0.24) 54%,
+        rgba(216, 233, 252, 0.3) 100%
       );
-      border-color: rgba(255, 255, 255, 0.88);
-      -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.03);
-      backdrop-filter: blur(26px) saturate(190%) brightness(1.03);
+      border-color: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(26px) saturate(205%) brightness(1.05);
+      backdrop-filter: blur(26px) saturate(205%) brightness(1.05);
     }
   }
 
-  /* Translucent crystal well for inset KPI pills, inputs, notes, and inner cards */
+  /* Water-clear translucent well for inset KPI pills, inputs, notes, timeline & board columns */
   .crystal-well {
     background: linear-gradient(
-      160deg,
-      rgba(255, 255, 255, 0.74) 0%,
-      rgba(240, 246, 254, 0.56) 100%
+      156deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(222, 237, 254, 0.16) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.68);
     box-shadow:
-      0 6px 18px -10px rgba(11, 25, 44, 0.16),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-      inset 0 -1px 0 rgba(22, 54, 92, 0.08),
-      0 0 0 1px rgba(22, 54, 92, 0.07);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    backdrop-filter: blur(18px) saturate(180%);
+      0 8px 20px -12px rgba(10, 26, 48, 0.16),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+      inset 0 -1px 1px rgba(96, 146, 206, 0.18),
+      0 0 0 1px rgba(18, 48, 86, 0.06);
+    -webkit-backdrop-filter: blur(18px) saturate(195%);
+    backdrop-filter: blur(18px) saturate(195%);
   }
 
   /* ============================================================
-   Layer 2: Sculptural iOS Crystal Liquid Glass (Chrome & Floating Bars)
-   High-clarity optical frost with bright top/left crystal bevel,
-   delicate diagonal light luster, and deep multi-layered shadow.
-   ============================================================ */
+     Layer 2: Pure Liquid Water Glass (Chrome, Floating Bars, Modals, Drawer)
+     Ultra-clear optical glass with luminous water-edge rim and deep float shadow.
+     ============================================================ */
   .glass-surface {
-    background-color: rgba(255, 255, 255, 0.94);
+    background-color: rgba(244, 250, 255, 0.9);
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-glass), var(--glass-rim);
   }
@@ -123,26 +132,26 @@
     .glass-surface {
       background: linear-gradient(
         142deg,
-        rgba(255, 255, 255, 0.62) 0%,
-        rgba(238, 245, 254, 0.38) 46%,
-        rgba(220, 233, 249, 0.48) 100%
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(226, 240, 255, 0.18) 52%,
+        rgba(206, 227, 250, 0.24) 100%
       );
       border-color: var(--glass-border);
       -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate))
-        brightness(1.04);
-      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(1.04);
+        brightness(1.06);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(1.06);
     }
 
     .glass-surface-strong {
       background: linear-gradient(
-        142deg,
-        rgba(255, 255, 255, 0.74) 0%,
-        rgba(242, 248, 255, 0.54) 50%,
-        rgba(228, 238, 252, 0.62) 100%
+        145deg,
+        rgba(255, 255, 255, 0.5) 0%,
+        rgba(232, 244, 255, 0.32) 52%,
+        rgba(214, 232, 252, 0.38) 100%
       );
-      border-color: rgba(255, 255, 255, 0.92);
-      -webkit-backdrop-filter: blur(38px) saturate(230%) brightness(1.05);
-      backdrop-filter: blur(38px) saturate(230%) brightness(1.05);
+      border-color: rgba(255, 255, 255, 0.86);
+      -webkit-backdrop-filter: blur(42px) saturate(225%) brightness(1.06);
+      backdrop-filter: blur(42px) saturate(225%) brightness(1.06);
     }
   }
 
@@ -285,29 +294,29 @@
   .tactile-track {
     background: linear-gradient(
       180deg,
-      rgba(202, 217, 236, 0.64) 0%,
-      rgba(222, 233, 247, 0.56) 100%
+      rgba(182, 208, 238, 0.44) 0%,
+      rgba(212, 230, 250, 0.34) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.65);
     box-shadow:
       var(--shadow-tactile-track),
-      0 0 0 1px rgba(22, 54, 92, 0.08);
-    -webkit-backdrop-filter: blur(20px) saturate(195%);
-    backdrop-filter: blur(20px) saturate(195%);
+      0 0 0 1px rgba(18, 48, 86, 0.08);
+    -webkit-backdrop-filter: blur(22px) saturate(205%);
+    backdrop-filter: blur(22px) saturate(205%);
   }
 
   .tactile-control {
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.88) 0%,
-      rgba(243, 248, 255, 0.74) 100%
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(232, 243, 255, 0.38) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.82);
     box-shadow:
       var(--shadow-tactile),
-      0 0 0 1px rgba(22, 54, 92, 0.12);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    backdrop-filter: blur(14px) saturate(180%);
+      0 0 0 1px rgba(18, 48, 86, 0.11);
+    -webkit-backdrop-filter: blur(16px) saturate(195%);
+    backdrop-filter: blur(16px) saturate(195%);
     transition:
       background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -318,22 +327,22 @@
   .tactile-control:hover:not(:disabled) {
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.98) 0%,
-      rgba(248, 251, 255, 0.88) 100%
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(240, 248, 255, 0.58) 100%
     );
     box-shadow:
-      0 8px 18px -6px rgba(11, 25, 44, 0.2),
-      0 2px 5px rgba(11, 25, 44, 0.09),
-      inset 0 1.5px 0 rgba(255, 255, 255, 1),
+      0 10px 22px -6px rgba(10, 26, 48, 0.22),
+      0 2px 6px rgba(10, 26, 48, 0.09),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
       0 0 0 1px rgba(30, 68, 110, 0.2);
   }
 
   .tactile-control:active:not(:disabled),
   .tactile-control[data-pressed="true"] {
-    background: rgba(228, 238, 250, 0.85);
+    background: rgba(208, 226, 248, 0.62);
     box-shadow:
       var(--shadow-tactile-pressed),
-      0 0 0 1px rgba(22, 54, 92, 0.14);
+      0 0 0 1px rgba(18, 48, 86, 0.14);
     transform: translateY(0.5px) scale(0.985);
   }
 
