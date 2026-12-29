@@ -1,7 +1,10 @@
 import {
   type Activity,
   type Application,
+  type ApplicationSource,
+  type Candidate,
   type Interview,
+  type Job,
   type Note,
   type SavedView,
   STATUS_META,
@@ -11,6 +14,8 @@ import {
   type BulkStatusPayload,
   type BulkStatusResult,
   type ImportCandidateEntry,
+  type PublicApplicationPayload,
+  type PublicApplicationResult,
   type RecruiterRepository,
   RepositoryError,
   type ScheduleInterviewPayload,
@@ -96,6 +101,10 @@ export class LocalStorageRepository implements RecruiterRepository {
         { cause: error }
       );
     }
+  }
+
+  async getJobs(): Promise<Job[]> {
+    return this.readDataset().jobs;
   }
 
   async getDataset(): Promise<WorkspaceDataset> {
@@ -353,6 +362,92 @@ export class LocalStorageRepository implements RecruiterRepository {
 
     this.writeDataset(dataset);
     return count;
+  }
+
+  async submitPublicApplication(
+    payload: PublicApplicationPayload
+  ): Promise<PublicApplicationResult> {
+    const dataset = this.readDataset();
+    const job = dataset.jobs.find((j) => j.id === payload.jobId);
+    if (!job) {
+      throw new RepositoryError('NOT_FOUND', 'Selected job opening was not found.');
+    }
+
+    const nowIso = new Date().toISOString();
+    const candidateId = createId('cand-app');
+    const applicationId = `app-${candidateId}`;
+    const trimmedReferrer = payload.referrerName?.trim() || undefined;
+    const source: ApplicationSource = trimmedReferrer ? 'TimeTappers Referral' : 'Direct';
+
+    const workHistory: Candidate['workHistory'] =
+      payload.totalExperienceYears > 0
+        ? (() => {
+            const totalMonths = Math.max(1, Math.round(payload.totalExperienceYears * 12));
+            const now = new Date();
+            const start = new Date(now.getFullYear(), now.getMonth() - totalMonths, 1);
+            const startMonth = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}`;
+            return [
+              {
+                id: createId('wh'),
+                company: payload.currentCompany.trim(),
+                role: payload.designation.trim(),
+                startMonth,
+                endMonth: null,
+                durationMonths: totalMonths,
+                location: payload.location.trim(),
+              },
+            ];
+          })()
+        : [];
+
+    dataset.candidates.unshift({
+      id: candidateId,
+      fullName: payload.fullName.trim(),
+      email: payload.email.trim(),
+      phone: payload.phone.trim(),
+      location: payload.location.trim(),
+      totalExperienceYears: payload.totalExperienceYears,
+      currentCompany: payload.currentCompany.trim(),
+      designation: payload.designation.trim(),
+      currentCtcLpa: payload.currentCtcLpa,
+      expectedCtcLpa: payload.expectedCtcLpa,
+      noticePeriodDays: payload.noticePeriodDays,
+      reasonForChange: payload.reasonForChange.trim(),
+      skills: payload.skills,
+      resumeUrl: payload.resumeUrl?.trim() || `https://resume.talenttap.in/${candidateId}.pdf`,
+      portfolioUrl: payload.portfolioUrl?.trim() || undefined,
+      workHistory,
+    });
+
+    dataset.applications.unshift({
+      id: applicationId,
+      jobId: job.id,
+      candidateId,
+      status: 'new',
+      source,
+      referrerName: trimmedReferrer,
+      appliedAt: nowIso,
+      stageChangedAt: nowIso,
+    });
+
+    dataset.activities.unshift({
+      id: createId('act'),
+      applicationId,
+      type: 'applied',
+      summary: 'Applied via TalentTap portal',
+      detail: trimmedReferrer ? `Referred by ${trimmedReferrer}` : `Opening: ${job.title}`,
+      actor: payload.fullName.trim(),
+      createdAt: nowIso,
+    });
+
+    this.writeDataset(dataset);
+    return {
+      applicationId,
+      candidateId,
+      jobId: job.id,
+      jobTitle: job.title,
+      status: 'new',
+    };
   }
 
   async saveView(view: Omit<SavedView, 'id'>): Promise<SavedView> {

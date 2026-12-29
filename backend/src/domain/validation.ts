@@ -152,3 +152,41 @@ export const saveViewBodySchema = z.object({
   sortBy: z.enum(['appliedAt', 'fullName', 'experience', 'currentCtc', 'averageTenure', 'status']),
   sortDir: z.enum(['asc', 'desc']),
 });
+
+export const adminLoginBodySchema = z.object({
+  email: z.string().trim().email('Enter a valid admin email address.'),
+  password: z.string().min(1, 'Enter your password.'),
+});
+
+export const publicApplyBodySchema = z.object({
+  jobId: z.string().trim().min(1, 'Select a job opening.'),
+  fullName: z.string().trim().min(2, 'Enter your full name.').max(120),
+  email: z.string().trim().email('Enter a valid email address.'),
+  phone: z.string().trim().min(6, 'Enter a valid phone number.').max(30),
+  location: z.string().trim().min(2, 'Enter your city or location.').max(80),
+  totalExperienceYears: z.number().min(0).max(50),
+  currentCompany: z.string().trim().min(1, 'Enter your current company or college.').max(120),
+  designation: z.string().trim().min(2, 'Enter your current role or degree.').max(120),
+  currentCtcLpa: z.number().min(0).max(200).nullable(),
+  expectedCtcLpa: z.number().min(0).max(250).nullable(),
+  noticePeriodDays: z.number().int().min(0).max(180),
+  reasonForChange: z
+    .string()
+    .trim()
+    .min(10, 'Share a short reason for exploring this role.')
+    .max(600),
+  skills: z.array(z.string().trim().min(1).max(40)).min(1, 'Add at least one skill.').max(15),
+  resumeUrl: z
+    .string()
+    .trim()
+    .url('Enter a valid resume URL (https://...)')
+    .optional()
+    .or(z.literal('')),
+  portfolioUrl: z
+    .string()
+    .trim()
+    .url('Enter a valid portfolio URL (https://...)')
+    .optional()
+    .or(z.literal('')),
+  referrerName: z.string().trim().max(80).optional().or(z.literal('')),
+});

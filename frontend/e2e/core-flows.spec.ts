@@ -2,15 +2,19 @@ import { expect, test } from '@playwright/test';
 
 const SCREENSHOT_DIR = process.env.SCREENSHOT_DIR;
 
-test.describe('TalentTap end-to-end recruiter flows', () => {
-  test('core flows, extras (bulk, board, compare, insights, CSV import, command palette, shortcuts), 404, and all viewports', async ({
+test.describe('TalentTap end-to-end recruiter & candidate portal flows', () => {
+  test('landing page, public applicant submission, admin login, core dashboard flows, extras, sign out, 404, and all viewports', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
+    let allowExpected401 = false;
 
     page.on('console', (msg) => {
       if (msg.type() === 'error' || msg.type() === 'warning') {
+        if (allowExpected401 && msg.text().includes('401 (Unauthorized)')) {
+          return;
+        }
         consoleErrors.push(`[${msg.type()}] ${msg.text()}`);
       }
     });
@@ -22,22 +26,96 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
 
     // Ensure clean seeded state when running against live backend API
     try {
-      await page.request.post('http://127.0.0.1:4000/api/reset');
+      const loginRes = await page.request.post('http://127.0.0.1:4000/api/auth/login', {
+        data: {
+          email: process.env.ADMIN_EMAIL || 'admin@talenttap.in',
+          password: process.env.ADMIN_PASSWORD || 'TalentTap@2026',
+        },
+      });
+      if (loginRes.ok()) {
+        const { token } = (await loginRes.json()) as { token: string };
+        await page.request.post('http://127.0.0.1:4000/api/reset', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      }
     } catch {
       // Running in localStorage sample-data mode
     }
 
-    // 1. Desktop 1440px — opens directly on Applicants
+    // 1. Desktop 1440px — Landing Page with two clear portal options
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('a[href="/login"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/apply"]').first()).toBeVisible();
+
+    if (SCREENSHOT_DIR) {
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: `${SCREENSHOT_DIR}/portal-landing-1440.png` });
+    }
+
+    // 2. Public Candidate Application Portal -> Submit live entry into MongoDB / store
+    await page.locator('a[href="/apply"]').first().click();
+    await expect(page).toHaveURL(/\/apply/);
+    await expect(page.getByRole('heading', { name: 'Apply for an opening' })).toBeVisible();
+
+    await page.getByLabel('Full name *').fill('Ananya Kulkarni');
+    await page.getByLabel('Email *').fill('ananya.kulkarni@example.in');
+    await page.getByLabel('Phone *').fill('+91 98201 44556');
+    await page.getByLabel('City / Location *').fill('Bengaluru');
+    await page.getByLabel('Current company / college *').fill('Razorpay');
+    await page.getByLabel('Current designation *').fill('Senior UI Engineer');
+    await page.getByLabel('Experience (yrs) *').fill('4.2');
+    await page.getByLabel('Notice (days) *').fill('30');
+    await page.getByLabel('Current CTC (LPA)').fill('24');
+    await page.getByLabel('Expected CTC (LPA)').fill('31');
+    await page
+      .getByLabel('Key skills (comma-separated) *')
+      .fill('React, TypeScript, Design Systems');
+    await page
+      .getByLabel('Reason for exploring this role *')
+      .fill('Excited to build calm, high-precision product experiences at TimeTappers.');
+    await page.getByLabel(/TimeTappers referrer/i).fill('Kavya Iyer');
+
+    if (SCREENSHOT_DIR) {
+      await page.waitForTimeout(200);
+      await page.screenshot({ path: `${SCREENSHOT_DIR}/portal-apply-1440.png`, fullPage: true });
+    }
+
+    await page.getByRole('button', { name: /Submit application/i }).click();
+    await expect(page.getByRole('heading', { name: 'Application received' })).toBeVisible();
+    await expect(page.getByText('Ananya Kulkarni')).toBeVisible();
+
+    // 3. Unauthenticated access to /applicants redirects to /login
     await page.goto('/applicants');
+    await expect(page).toHaveURL(/\/login/);
+    await expect(page.getByRole('heading', { name: 'Admin sign in' })).toBeVisible();
+
+    if (SCREENSHOT_DIR) {
+      await page.waitForTimeout(200);
+      await page.screenshot({ path: `${SCREENSHOT_DIR}/portal-login-1440.png` });
+    }
+
+    // Wrong password shows clear error
+    allowExpected401 = true;
+    await page.getByLabel('Admin email').fill('admin@talenttap.in');
+    await page.getByLabel('Password', { exact: true }).fill('wrong-password');
+    await page.getByRole('button', { name: /Sign in to dashboard/i }).click();
+    await expect(page.getByRole('alert')).toBeVisible();
+    allowExpected401 = false;
+
+    // Fill demo credentials & sign in -> lands on /applicants with live submitted candidate!
+    await page.getByRole('button', { name: 'Fill credentials' }).click();
+    await page.getByRole('button', { name: /Sign in to dashboard/i }).click();
+    await expect(page).toHaveURL(/\/applicants/);
     await expect(page.getByRole('heading', { name: 'Senior Frontend Engineer' })).toBeVisible();
+    await expect(page.getByText('Ananya Kulkarni')).toBeVisible();
     await expect(page.getByText('Meenakshi Sundaram')).toBeVisible();
 
     if (SCREENSHOT_DIR) {
       await page.waitForTimeout(250);
       await page.screenshot({ path: `${SCREENSHOT_DIR}/final-table-1440.png` });
 
-      // Verify horizontal scroll + hovered quick actions have zero overlap with Status or Experience
       const scroller = page.locator('table').locator('..');
       await scroller.evaluate((el) => {
         el.scrollLeft = el.scrollWidth;
@@ -48,56 +126,39 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
       await scroller.evaluate((el) => {
         el.scrollLeft = 0;
       });
-
-      // Also verify collapsed sidebar has zero logo overlap
-      await page.getByLabel('Collapse sidebar').click();
-      await page.waitForTimeout(250);
-      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-collapsed-1440.png` });
-      await page.getByLabel('Expand sidebar').click();
-      await page.waitForTimeout(250);
     }
 
-    // 2. Search & removable chip
+    // 4. Search & removable chip
     const searchInput = page.getByLabel('Search candidates');
     await searchInput.fill('Venkataramana');
     await expect(page.getByText('Venkataramana Subramaniyam Krishnan')).toBeVisible();
-    await expect(page.getByText('Showing 1 of 24 applicants')).toBeVisible();
+    await expect(page.getByText('Showing 1 of 25 applicants')).toBeVisible();
     await page.getByLabel(/Remove Search/).click();
-    await expect(page.getByText('Showing 24 of 24 applicants')).toBeVisible();
+    await expect(page.getByText('Showing 25 of 25 applicants')).toBeVisible();
 
-    // 3. Privacy toggle hides CTC & contact
+    // 5. Privacy toggle hides CTC & contact
     await page.getByRole('button', { name: /Privacy/i }).click();
     await expect(page.getByText('Hidden').first()).toBeVisible();
     await page.getByRole('button', { name: /Details hidden/i }).click();
 
-    // 4. Open Candidate Drawer without losing table context
+    // 6. Open Candidate Drawer without losing table context
     await page.getByText('Rishabh Tandon').click();
     const drawer = page.getByRole('dialog');
     await expect(drawer).toBeVisible();
     await expect(drawer.getByText('Career timeline')).toBeVisible();
     await expect(page).toHaveURL(/candidate=app-cand-02/);
 
-    if (SCREENSHOT_DIR) {
-      await page.waitForTimeout(250);
-      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-drawer-1440.png` });
-    }
-
-    // 5. Autosave notes
+    // 7. Autosave notes
     const notesBox = drawer.getByRole('textbox', { name: 'Recruiter notes' });
     await notesBox.fill('Strong React architecture across consulting stints.');
     await expect(drawer.getByText('Saved')).toBeVisible({ timeout: 5000 });
 
-    // 6. Schedule Interview dialog — clash warning, IST default, no-invite notice, save
+    // 8. Schedule Interview dialog — clash warning, IST default, no-invite notice, save
     await drawer.getByRole('button', { name: 'Schedule', exact: true }).click();
     const scheduleModal = page.getByRole('dialog', { name: 'Schedule interview' });
     await expect(scheduleModal).toBeVisible();
     await expect(scheduleModal.getByText('No invite is sent.')).toBeVisible();
     await expect(scheduleModal.getByText('Schedule clash detected')).toBeVisible();
-
-    if (SCREENSHOT_DIR) {
-      await page.waitForTimeout(200);
-      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-schedule-1440.png` });
-    }
 
     await scheduleModal.getByLabel('Start time').fill('16:30');
     await expect(scheduleModal.getByText('Schedule clash detected')).not.toBeVisible();
@@ -117,7 +178,7 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
       'Strong React architecture across consulting stints.'
     );
 
-    // 7. Shortlist + Undo toast inside open drawer
+    // 9. Shortlist + Undo toast inside open drawer
     await reloadedDrawer.getByRole('button', { name: 'Shortlist', exact: true }).click();
     await expect(notifications.getByText('Rishabh Tandon moved to Shortlisted.')).toBeVisible();
     await notifications.getByRole('button', { name: 'Undo' }).click();
@@ -125,7 +186,7 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
     await page.keyboard.press('Escape');
     await expect(reloadedDrawer).not.toBeVisible();
 
-    // 8. Bulk selection -> Compare 2 candidates
+    // 10. Bulk selection -> Compare 2 candidates
     await page.getByLabel('Select Rishabh Tandon').click();
     await expect(page.getByLabel('Select Rishabh Tandon')).toBeChecked();
     await page.getByLabel('Select Devansh Joshi').click();
@@ -138,18 +199,10 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
     await expect(page.getByRole('heading', { name: 'Compare candidates' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Rishabh Tandon' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Devansh Joshi' })).toBeVisible();
-    if (SCREENSHOT_DIR) {
-      await page.waitForTimeout(250);
-      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-compare-1440.png` });
-    }
 
-    // 9. Pipeline Board (lazy-loaded) + keyboard Move-to-Rejected opens Reject dialog
+    // 11. Pipeline Board + keyboard Move-to-Rejected opens Reject dialog
     await page.getByRole('button', { name: 'Board', exact: true }).click();
     await expect(page.getByText(/Drag a candidate card/)).toBeVisible();
-    if (SCREENSHOT_DIR) {
-      await page.waitForTimeout(250);
-      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-board-1440.png` });
-    }
     await page.getByLabel('Move Aarav Menon to another stage').click();
     await page.getByRole('menuitem', { name: 'Rejected' }).click();
     const rejectModal = page.getByRole('dialog', { name: 'Reject candidate' });
@@ -159,19 +212,13 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
     await rejectModal.getByRole('button', { name: 'Confirm reject' }).click();
     await expect(rejectModal).not.toBeVisible();
 
-    // 10. Insights (lazy-loaded Recharts)
+    // 12. Insights
     await page.getByRole('button', { name: 'Insights', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Pipeline insights' })).toBeVisible();
     await expect(page.getByText('Pipeline velocity')).toBeVisible();
     await expect(page.getByText('Pipeline funnel')).toBeVisible();
-    if (SCREENSHOT_DIR) {
-      await page.waitForTimeout(1000);
-      await page.mouse.move(540, 260);
-      await page.waitForTimeout(150);
-      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-insights-1440.png`, fullPage: true });
-    }
 
-    // 11. Command Palette -> CSV Import wizard
+    // 13. Command Palette -> CSV Import wizard
     await page.getByRole('button', { name: 'Open command palette' }).click();
     await expect(page.getByPlaceholder(/Jump to candidate/)).toBeVisible();
     await page.getByText('Import candidates from CSV').click();
@@ -183,16 +230,15 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
     await importDialog.getByRole('button', { name: /Import 2 valid candidates/ }).click();
     await expect(importDialog).not.toBeVisible();
 
-    // Back to Applicants table to see imported candidate Nisha Verma
     await page.getByRole('button', { name: 'Applicants', exact: true }).click();
     await expect(page.getByText('Nisha Verma')).toBeVisible();
 
-    // 12. Keyboard shortcuts reference (?)
+    // 14. Keyboard shortcuts reference (?)
     await page.getByRole('button', { name: 'Keyboard shortcuts' }).click();
     await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
     await page.keyboard.press('Escape');
 
-    // 13. Responsive viewports: 1024px, 768px, 390px
+    // 15. Responsive viewports: 1024px, 768px, 390px
     await page.setViewportSize({ width: 1024, height: 768 });
     await expect(page.getByRole('table')).toBeVisible();
 
@@ -201,16 +247,16 @@ test.describe('TalentTap end-to-end recruiter flows', () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.getByText(/swipe right to Shortlist/i)).toBeVisible();
-    if (SCREENSHOT_DIR) {
-      await page.waitForTimeout(250);
-      await page.screenshot({ path: `${SCREENSHOT_DIR}/final-mobile-390.png` });
-    }
 
-    // 14. 404 route handling
+    // 16. Sign out returns cleanly to Landing Page and protects /applicants
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.getByRole('button', { name: /Sign out/i }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    // 17. 404 route handling
     await page.goto('/does-not-exist');
     await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
-    await page.getByRole('link', { name: /Back to Applicants/ }).click();
-    await expect(page).toHaveURL(/\/applicants/);
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);

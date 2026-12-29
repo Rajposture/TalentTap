@@ -14,11 +14,12 @@ TalentTap/
 │   │   ├── styles/             # Design tokens (tokens.css) and three-layer styling (globals.css)
 │   │   ├── domain/             # Models, pure selectors, Zod schemas, tenure logic, CSV engine
 │   │   ├── data/               # RecruiterRepository contract, LocalStorageRepository, HttpRepository, seed data, React Query hooks
-│   │   ├── state/              # Zustand UI & accessibility preferences store
+│   │   ├── state/              # Zustand UI preferences & Admin auth session stores
 │   │   ├── components/
-│   │   │   ├── ui/             # Restyled Radix primitives, Button, StatusBadge, GlassSurface, CountUp, AnimatedList
-│   │   │   └── career/         # Signature CareerTimeline (compact + expanded + screen-reader text)
+│   │   │   ├── ui/             # Restyled Radix primitives, Button, StatusBadge, GlassSurface, SpotlightCard, CountUp, AnimatedList
+│   │   │   └── career/         # Signature Liquid Pearl-Thread CareerTimeline (compact + expanded + screen-reader text)
 │   │   └── features/
+│   │       ├── portal/         # Water-glass LandingPage (/), AdminLoginPage (/login), ApplyPage (/apply), AdminRoute guard
 │   │       ├── applicants/     # Virtualized TanStack Table, MobileCardList, PipelineTabs, FilterBar, BulkActionBar, URL sync
 │   │       ├── drawer/         # CandidateDrawer (desktop slide-over / mobile draggable sheet), Hold & Reject dialogs
 │   │       ├── schedule/       # ScheduleInterviewDialog with live clash detection & message preview
@@ -57,19 +58,22 @@ npm run install:all
 ```bash
 npm run dev:frontend
 ```
-Opens at `http://localhost:5173/applicants` using 54 seeded applications (52 candidates across 4 openings) persisted in `localStorage` under schema `talenttap.workspace.v1`.
+Opens at `http://localhost:5173/` with two water-crystal portal choices:
+- **Admin Recruiter Dashboard (`/login` → `/applicants`)** — default admin credentials: `admin@talenttap.in` / `TalentTap@2026` (one-click **Fill credentials** button included on `/login`, customizable via `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env`).
+- **Applicant Portal (`/apply`)** — public form to submit a new candidate directly into MongoDB (or `localStorage` in sample-data mode); submissions appear immediately under **New** in the recruiter dashboard.
 
-### 3. Run the backend (optional — connects to MongoDB or falls back to seeded in-memory store)
+### 3. Run the backend (connects to MongoDB or falls back to seeded in-memory store)
 ```bash
 cp backend/.env.example backend/.env
 npm run dev:backend
 ```
 - Without `MONGODB_URI`, the Express API boots immediately on `http://localhost:4000/api` using a seeded in-memory store.
-- With `MONGODB_URI` set, it persists to MongoDB via Mongoose (`npm --prefix backend run seed` to re-seed explicitly).
+- With `MONGODB_URI` set, it persists jobs, candidates, applications, interviews, notes, activities, and saved views to MongoDB via Mongoose (`npm --prefix backend run seed` to re-seed explicitly).
 - To connect the frontend to the backend API (zero UI code changes), copy `frontend/.env.example` to `frontend/.env` and set:
   ```env
   VITE_API_BASE_URL=http://localhost:4000/api
   ```
+- Both `backend/.env` and `frontend/.env` are gitignored so credentials and MongoDB URIs are never committed to GitHub.
 
 ### 4. Verification commands
 ```bash
@@ -83,22 +87,26 @@ npm --prefix frontend run test:e2e   # Runs Playwright E2E across 1440, 1024, 76
 
 The frontend talks exclusively to `RecruiterRepository` (`frontend/src/data/repository.ts`), implemented by both `LocalStorageRepository` and `HttpRepository`.
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/health` | Service health and active storage mode (`mongodb` \| `memory`) |
-| `GET` | `/api/workspace` | Full workspace snapshot (`jobs`, `candidates`, `applications`, `interviews`, `notes`, `activities`, `savedViews`) |
-| `GET` | `/api/jobs` | Active job openings |
-| `GET` | `/api/applications?jobId=&status=` | Filtered applications list |
-| `GET` | `/api/applications/:id/activities` | Reverse-chronological activity log for an application |
-| `PATCH` | `/api/applications/:id/status` | Stage transition (`toStatus`, optional `followUpDate`, required `rejectionReason` when `toStatus === "rejected"`) |
-| `POST` | `/api/applications/bulk-status` | Bulk status transition with Zod-enforced reason on bulk reject |
-| `POST` | `/api/applications/restore` | Restores previous application snapshots (powers Undo) |
-| `POST` | `/api/applications/:id/interviews` | Creates an interview record and moves application to `scheduled` |
-| `PUT` | `/api/applications/:id/notes` | Upserts recruiter note for an application |
-| `POST` | `/api/applications/import` | Bulk-creates candidates + `new` applications from validated CSV rows |
-| `POST` | `/api/saved-views` | Saves a named filter/sort view |
-| `DELETE` | `/api/saved-views/:id` | Deletes a saved view |
-| `POST` | `/api/reset` | Resets dataset back to the initial seed |
+| Method | Endpoint | Access | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/api/health` | Public | Service health and active storage mode (`mongodb` \| `memory`) |
+| `POST` | `/api/auth/login` | Public | Validates admin credentials and issues a signed HMAC-SHA256 bearer token |
+| `GET` | `/api/auth/me` | Bearer | Validates active admin session token |
+| `POST` | `/api/auth/logout` | Public | Ends client session cleanly |
+| `GET` | `/api/jobs` | Public | Active job openings (used by `/apply` and dashboard) |
+| `POST` | `/api/apply` | Public | Submits a new candidate application into MongoDB / store (`status: "new"`) |
+| `GET` | `/api/workspace` | Admin | Full workspace snapshot (`jobs`, `candidates`, `applications`, `interviews`, `notes`, `activities`, `savedViews`) |
+| `GET` | `/api/applications?jobId=&status=` | Admin | Filtered applications list |
+| `GET` | `/api/applications/:id/activities` | Admin | Reverse-chronological activity log for an application |
+| `PATCH` | `/api/applications/:id/status` | Admin | Stage transition (`toStatus`, optional `followUpDate`, required `rejectionReason` when `toStatus === "rejected"`) |
+| `POST` | `/api/applications/bulk-status` | Admin | Bulk status transition with Zod-enforced reason on bulk reject |
+| `POST` | `/api/applications/restore` | Admin | Restores previous application snapshots (powers Undo) |
+| `POST` | `/api/applications/:id/interviews` | Admin | Creates an interview record and moves application to `scheduled` |
+| `PUT` | `/api/applications/:id/notes` | Admin | Upserts recruiter note for an application |
+| `POST` | `/api/applications/import` | Admin | Bulk-creates candidates + `new` applications from validated CSV rows |
+| `POST` | `/api/saved-views` | Admin | Saves a named filter/sort view |
+| `DELETE` | `/api/saved-views/:id` | Admin | Deletes a saved view |
+| `POST` | `/api/reset` | Admin | Resets dataset back to the initial seed |
 
 ---
 

@@ -7,6 +7,7 @@ import type {
   Interview,
   InterviewMode,
   InterviewRound,
+  Job,
   Note,
   RejectionReason,
   SavedView,
@@ -50,6 +51,33 @@ export interface ImportCandidateEntry {
   referrerName?: string;
 }
 
+export interface PublicApplicationPayload {
+  jobId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  location: string;
+  totalExperienceYears: number;
+  currentCompany: string;
+  designation: string;
+  currentCtcLpa: number | null;
+  expectedCtcLpa: number | null;
+  noticePeriodDays: number;
+  reasonForChange: string;
+  skills: string[];
+  resumeUrl?: string;
+  portfolioUrl?: string;
+  referrerName?: string;
+}
+
+export interface PublicApplicationResult {
+  applicationId: string;
+  candidateId: string;
+  jobId: string;
+  jobTitle: string;
+  status: ApplicationStatus;
+}
+
 export interface StatusTransitionResult {
   previousApplication: Application;
   updatedApplication: Application;
@@ -69,7 +97,13 @@ export interface ScheduleInterviewResult {
 }
 
 export class RepositoryError extends Error {
-  readonly code: 'STORAGE_UNAVAILABLE' | 'STORAGE_QUOTA' | 'NOT_FOUND' | 'CORRUPT_DATA' | 'NETWORK';
+  readonly code:
+    | 'STORAGE_UNAVAILABLE'
+    | 'STORAGE_QUOTA'
+    | 'NOT_FOUND'
+    | 'CORRUPT_DATA'
+    | 'NETWORK'
+    | 'UNAUTHORIZED';
 
   constructor(code: RepositoryError['code'], message: string, options?: { cause?: unknown }) {
     super(message, options);
@@ -84,6 +118,7 @@ export class RepositoryError extends Error {
  * an Express + MongoDB REST client with zero UI changes.
  */
 export interface RecruiterRepository {
+  getJobs(): Promise<Job[]>;
   getDataset(): Promise<WorkspaceDataset>;
   getActivities(applicationId: string): Promise<Activity[]>;
   updateApplicationStatus(payload: StatusTransitionPayload): Promise<StatusTransitionResult>;
@@ -92,6 +127,7 @@ export interface RecruiterRepository {
   scheduleInterview(payload: ScheduleInterviewPayload): Promise<ScheduleInterviewResult>;
   saveNote(applicationId: string, content: string, author?: string): Promise<Note>;
   importCandidates(jobId: string, entries: ImportCandidateEntry[]): Promise<number>;
+  submitPublicApplication(payload: PublicApplicationPayload): Promise<PublicApplicationResult>;
   saveView(view: Omit<SavedView, 'id'>): Promise<SavedView>;
   deleteView(viewId: string): Promise<void>;
   resetSampleData(): Promise<WorkspaceDataset>;

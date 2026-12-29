@@ -1,10 +1,14 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'motion/react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { BrowserRouter, Route, Routes } from 'react-router';
 import { Toaster } from 'sonner';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { ApplicantsWorkspace } from '@/features/applicants/ApplicantsWorkspace';
+import { AdminLoginPage } from '@/features/portal/AdminLoginPage';
+import { AdminRoute } from '@/features/portal/AdminRoute';
+import { ApplyPage } from '@/features/portal/ApplyPage';
+import { LandingPage } from '@/features/portal/LandingPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -22,8 +26,17 @@ export function App() {
         <QueryClientProvider client={queryClient}>
           <BrowserRouter>
             <Routes>
-              <Route path="/" element={<Navigate to="/applicants" replace />} />
-              <Route path="/applicants" element={<ApplicantsWorkspace />} />
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/login" element={<AdminLoginPage />} />
+              <Route path="/apply" element={<ApplyPage />} />
+              <Route
+                path="/applicants"
+                element={
+                  <AdminRoute>
+                    <ApplicantsWorkspace />
+                  </AdminRoute>
+                }
+              />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </BrowserRouter>

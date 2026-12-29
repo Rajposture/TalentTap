@@ -62,6 +62,52 @@ export interface ImportEntryInput {
   referrerName?: string;
 }
 
+export interface PublicApplicationInput {
+  jobId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  location: string;
+  totalExperienceYears: number;
+  currentCompany: string;
+  designation: string;
+  currentCtcLpa: number | null;
+  expectedCtcLpa: number | null;
+  noticePeriodDays: number;
+  reasonForChange: string;
+  skills: string[];
+  resumeUrl?: string;
+  portfolioUrl?: string;
+  referrerName?: string;
+}
+
+export interface PublicApplicationResult {
+  applicationId: string;
+  candidateId: string;
+  jobId: string;
+  jobTitle: string;
+  status: ApplicationStatus;
+}
+
+function buildInitialWorkHistory(input: PublicApplicationInput): Candidate['workHistory'] {
+  if (input.totalExperienceYears <= 0) return [];
+  const totalMonths = Math.max(1, Math.round(input.totalExperienceYears * 12));
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth() - totalMonths, 1);
+  const startMonth = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}`;
+  return [
+    {
+      id: createId('wh'),
+      company: input.currentCompany,
+      role: input.designation,
+      startMonth,
+      endMonth: null,
+      durationMonths: totalMonths,
+      location: input.location,
+    },
+  ];
+}
+
 export class NotFoundError extends Error {
   constructor(message: string) {
     super(message);
@@ -72,6 +118,7 @@ export class NotFoundError extends Error {
 export interface BackendStore {
   readonly mode: 'mongodb' | 'memory';
   ensureSeeded(): Promise<void>;
+  getJobs(): Promise<WorkspaceDataset['jobs']>;
   getDataset(): Promise<WorkspaceDataset>;
   getActivities(applicationId: string): Promise<Activity[]>;
   updateApplicationStatus(input: StatusUpdateInput): Promise<{
@@ -92,6 +139,7 @@ export interface BackendStore {
   }>;
   saveNote(applicationId: string, content: string, author?: string): Promise<Note>;
   importCandidates(jobId: string, entries: ImportEntryInput[]): Promise<number>;
+  submitPublicApplication(input: PublicApplicationInput): Promise<PublicApplicationResult>;
   saveView(view: Omit<SavedView, 'id'>): Promise<SavedView>;
   deleteView(viewId: string): Promise<void>;
   resetSampleData(): Promise<WorkspaceDataset>;
@@ -119,6 +167,10 @@ export class MemoryBackendStore implements BackendStore {
     if (this.dataset.jobs.length === 0) {
       this.dataset = createSeedDataset();
     }
+  }
+
+  async getJobs(): Promise<WorkspaceDataset['jobs']> {
+    return structuredClone(this.dataset.jobs);
   }
 
   async getDataset(): Promise<WorkspaceDataset> {
@@ -360,6 +412,71 @@ export class MemoryBackendStore implements BackendStore {
     return entries.length;
   }
 
+  async submitPublicApplication(input: PublicApplicationInput): Promise<PublicApplicationResult> {
+    const job = this.dataset.jobs.find((j) => j.id === input.jobId);
+    if (!job) {
+      throw new NotFoundError('Selected job opening was not found.');
+    }
+
+    const nowIso = new Date().toISOString();
+    const candidateId = createId('cand-app');
+    const applicationId = `app-${candidateId}`;
+    const trimmedReferrer = input.referrerName?.trim() || undefined;
+    const source: ApplicationSource = trimmedReferrer ? 'TimeTappers Referral' : 'Direct';
+
+    const candidate: Candidate = {
+      id: candidateId,
+      fullName: input.fullName.trim(),
+      email: input.email.trim(),
+      phone: input.phone.trim(),
+      location: input.location.trim(),
+      totalExperienceYears: input.totalExperienceYears,
+      currentCompany: input.currentCompany.trim(),
+      designation: input.designation.trim(),
+      currentCtcLpa: input.currentCtcLpa,
+      expectedCtcLpa: input.expectedCtcLpa,
+      noticePeriodDays: input.noticePeriodDays,
+      reasonForChange: input.reasonForChange.trim(),
+      skills: input.skills,
+      resumeUrl: input.resumeUrl?.trim() || `https://resume.talenttap.in/${candidateId}.pdf`,
+      portfolioUrl: input.portfolioUrl?.trim() || undefined,
+      workHistory: buildInitialWorkHistory(input),
+    };
+
+    const application: Application = {
+      id: applicationId,
+      jobId: job.id,
+      candidateId,
+      status: 'new',
+      source,
+      referrerName: trimmedReferrer,
+      appliedAt: nowIso,
+      stageChangedAt: nowIso,
+    };
+
+    const activity: Activity = {
+      id: createId('act'),
+      applicationId,
+      type: 'applied',
+      summary: 'Applied via TalentTap portal',
+      detail: trimmedReferrer ? `Referred by ${trimmedReferrer}` : `Opening: ${job.title}`,
+      actor: candidate.fullName,
+      createdAt: nowIso,
+    };
+
+    this.dataset.candidates.unshift(candidate);
+    this.dataset.applications.unshift(application);
+    this.dataset.activities.unshift(activity);
+
+    return {
+      applicationId,
+      candidateId,
+      jobId: job.id,
+      jobTitle: job.title,
+      status: 'new',
+    };
+  }
+
   async saveView(view: Omit<SavedView, 'id'>): Promise<SavedView> {
     const saved: SavedView = { ...view, id: createId('view') };
     this.dataset.savedViews.push(saved);
@@ -386,12 +503,17 @@ export class MongoBackendStore implements BackendStore {
     }
   }
 
+  async getJobs(): Promise<WorkspaceDataset['jobs']> {
+    const jobs = await JobModel.find().lean();
+    return jobs.map(stripMongoId);
+  }
+
   async getDataset(): Promise<WorkspaceDataset> {
     const [jobs, candidates, applications, interviews, notes, activities, savedViews] =
       await Promise.all([
         JobModel.find().lean(),
         CandidateModel.find().lean(),
-        ApplicationModel.find().lean(),
+        ApplicationModel.find().sort({ appliedAt: -1 }).lean(),
         InterviewModel.find().sort({ createdAt: -1 }).lean(),
         NoteModel.find().lean(),
         ActivityModel.find().sort({ createdAt: -1 }).lean(),
@@ -632,6 +754,73 @@ export class MongoBackendStore implements BackendStore {
       ActivityModel.insertMany(activities),
     ]);
     return entries.length;
+  }
+
+  async submitPublicApplication(input: PublicApplicationInput): Promise<PublicApplicationResult> {
+    const job = await JobModel.findOne({ id: input.jobId }).lean();
+    if (!job) {
+      throw new NotFoundError('Selected job opening was not found.');
+    }
+
+    const nowIso = new Date().toISOString();
+    const candidateId = createId('cand-app');
+    const applicationId = `app-${candidateId}`;
+    const trimmedReferrer = input.referrerName?.trim() || undefined;
+    const source: ApplicationSource = trimmedReferrer ? 'TimeTappers Referral' : 'Direct';
+
+    const candidate: Candidate = {
+      id: candidateId,
+      fullName: input.fullName.trim(),
+      email: input.email.trim(),
+      phone: input.phone.trim(),
+      location: input.location.trim(),
+      totalExperienceYears: input.totalExperienceYears,
+      currentCompany: input.currentCompany.trim(),
+      designation: input.designation.trim(),
+      currentCtcLpa: input.currentCtcLpa,
+      expectedCtcLpa: input.expectedCtcLpa,
+      noticePeriodDays: input.noticePeriodDays,
+      reasonForChange: input.reasonForChange.trim(),
+      skills: input.skills,
+      resumeUrl: input.resumeUrl?.trim() || `https://resume.talenttap.in/${candidateId}.pdf`,
+      portfolioUrl: input.portfolioUrl?.trim() || undefined,
+      workHistory: buildInitialWorkHistory(input),
+    };
+
+    const application: Application = {
+      id: applicationId,
+      jobId: job.id,
+      candidateId,
+      status: 'new',
+      source,
+      referrerName: trimmedReferrer,
+      appliedAt: nowIso,
+      stageChangedAt: nowIso,
+    };
+
+    const activity: Activity = {
+      id: createId('act'),
+      applicationId,
+      type: 'applied',
+      summary: 'Applied via TalentTap portal',
+      detail: trimmedReferrer ? `Referred by ${trimmedReferrer}` : `Opening: ${job.title}`,
+      actor: candidate.fullName,
+      createdAt: nowIso,
+    };
+
+    await Promise.all([
+      CandidateModel.create(candidate),
+      ApplicationModel.create(application),
+      ActivityModel.create(activity),
+    ]);
+
+    return {
+      applicationId,
+      candidateId,
+      jobId: job.id,
+      jobTitle: job.title,
+      status: 'new',
+    };
   }
 
   async saveView(view: Omit<SavedView, 'id'>): Promise<SavedView> {

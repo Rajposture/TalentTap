@@ -11,7 +11,9 @@ async function bootstrap() {
   let store: BackendStore;
 
   if (MONGODB_URI) {
-    await mongoose.connect(MONGODB_URI);
+    await mongoose.connect(MONGODB_URI, {
+      serverSelectionTimeoutMS: 8000,
+    });
     store = new MongoBackendStore();
     console.info('[talenttap-api] Connected to MongoDB.');
   } else {

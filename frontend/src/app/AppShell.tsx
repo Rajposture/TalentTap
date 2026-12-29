@@ -7,14 +7,18 @@ import {
   EyeOff,
   GitCompareArrows,
   HelpCircle,
+  Home,
   Kanban,
   Layers,
+  LogOut,
   PanelLeftClose,
   PanelLeftOpen,
   RotateCcw,
   Table2,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Link, useNavigate } from 'react-router';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
 import { GlassSurface } from '@/components/ui/GlassSurface';
 import {
@@ -30,6 +34,7 @@ import { isRemoteApiMode } from '@/data';
 import type { Job } from '@/domain/models';
 import type { WorkspaceView } from '@/features/applicants/useApplicantUrlState';
 import { cn } from '@/lib/utils';
+import { useAuthStore } from '@/state/authStore';
 import { useUiStore } from '@/state/uiStore';
 
 export interface AppShellProps {
@@ -80,6 +85,15 @@ export function AppShell({
   const setHighContrast = useUiStore((s) => s.setHighContrast);
   const setCommandPaletteOpen = useUiStore((s) => s.setCommandPaletteOpen);
   const setShortcutsHelpOpen = useUiStore((s) => s.setShortcutsHelpOpen);
+  const admin = useAuthStore((s) => s.admin);
+  const logout = useAuthStore((s) => s.logout);
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await logout();
+    toast.success('Signed out of TalentTap.');
+    navigate('/', { replace: true });
+  };
 
   const visibleNavItems = enableExtras
     ? NAV_ITEMS
@@ -308,18 +322,48 @@ export function AppShell({
                       />
                     </div>
                   </div>
+
+                  {/* Admin Account & Portal Actions */}
+                  <div className="flex items-center justify-between gap-2 px-1 pt-0.5 text-xs">
+                    <Link
+                      to="/"
+                      className="inline-flex min-w-0 items-center gap-1.5 font-medium text-ink-secondary hover:text-ink"
+                      title={admin?.email ?? 'Portal home'}
+                    >
+                      <Home className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{admin?.name ?? 'Admin'}</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => void handleSignOut()}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-medium text-ink-secondary hover:text-status-rejected-fg"
+                    >
+                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Sign out</span>
+                    </button>
+                  </div>
                 </>
               ) : (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={onResetSampleData}
-                  aria-label="Reset sample data"
-                  title="Reset sample data"
-                  className="mx-auto"
-                >
-                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                </Button>
+                <div className="flex flex-col items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={onResetSampleData}
+                    aria-label="Reset sample data"
+                    title="Reset sample data"
+                  >
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => void handleSignOut()}
+                    aria-label="Sign out"
+                    title="Sign out"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </div>
               )}
             </div>
           </GlassSurface>
@@ -479,6 +523,14 @@ export function AppShell({
                     <DropdownMenuItem onSelect={onResetSampleData}>
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Reset sample data</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => navigate('/')}>
+                      <Home className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Portal home</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem destructive onSelect={() => void handleSignOut()}>
+                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Sign out</span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

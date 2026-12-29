@@ -1,8 +1,18 @@
-import type { Activity, Application, Note, SavedView, WorkspaceDataset } from '@/domain/models';
+import type {
+  Activity,
+  Application,
+  Job,
+  Note,
+  SavedView,
+  WorkspaceDataset,
+} from '@/domain/models';
+import { useAuthStore } from '@/state/authStore';
 import {
   type BulkStatusPayload,
   type BulkStatusResult,
   type ImportCandidateEntry,
+  type PublicApplicationPayload,
+  type PublicApplicationResult,
   type RecruiterRepository,
   RepositoryError,
   type ScheduleInterviewPayload,
@@ -22,12 +32,21 @@ export class HttpRepository implements RecruiterRepository {
     this.baseUrl = baseUrl.replace(/\/+$/, '');
   }
 
-  private async request<T>(path: string, init?: RequestInit): Promise<T> {
+  private async request<T>(
+    path: string,
+    init?: RequestInit & { requireAuth?: boolean }
+  ): Promise<T> {
+    const requireAuth = init?.requireAuth ?? true;
+    const token = useAuthStore.getState().token;
+    const authHeaders: Record<string, string> =
+      requireAuth && token ? { Authorization: `Bearer ${token}` } : {};
+
     let response: Response;
     try {
       response = await fetch(`${this.baseUrl}${path}`, {
         headers: {
           'Content-Type': 'application/json',
+          ...authHeaders,
           ...(init?.headers ?? {}),
         },
         ...init,
@@ -48,6 +67,10 @@ export class HttpRepository implements RecruiterRepository {
       } catch {
         // Use HTTP status fallback
       }
+      if (response.status === 401) {
+        useAuthStore.getState().clearSession();
+        throw new RepositoryError('UNAUTHORIZED', message);
+      }
       throw new RepositoryError(response.status === 404 ? 'NOT_FOUND' : 'NETWORK', message);
     }
 
@@ -55,6 +78,10 @@ export class HttpRepository implements RecruiterRepository {
       return undefined as T;
     }
     return (await response.json()) as T;
+  }
+
+  getJobs(): Promise<Job[]> {
+    return this.request<Job[]>('/jobs', { requireAuth: false });
   }
 
   getDataset(): Promise<WorkspaceDataset> {
@@ -116,6 +143,14 @@ export class HttpRepository implements RecruiterRepository {
       body: JSON.stringify({ jobId, entries }),
     });
     return res.importedCount;
+  }
+
+  submitPublicApplication(payload: PublicApplicationPayload): Promise<PublicApplicationResult> {
+    return this.request<PublicApplicationResult>('/apply', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      requireAuth: false,
+    });
   }
 
   saveView(view: Omit<SavedView, 'id'>): Promise<SavedView> {
