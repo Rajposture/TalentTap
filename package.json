@@ -1,0 +1,18 @@
+{
+  "name": "talenttap-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TalentTap recruiter workspace — separate frontend and backend partitions",
+  "scripts": {
+    "install:all": "npm --prefix frontend install && npm --prefix backend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build && npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "typecheck": "npm --prefix frontend run typecheck && npm --prefix backend run typecheck",
+    "lint": "npm --prefix frontend run lint && npm --prefix backend run lint",
+    "test": "npm --prefix frontend run test && npm --prefix backend run test",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+  }
+}
