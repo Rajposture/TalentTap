@@ -533,16 +533,16 @@ export function ApplicantsTable({
               const isComparing = compareSet.has(item.application.id);
 
               const rowBg = isOpen
-                ? 'bg-primary-soft/75'
+                ? 'bg-primary-soft/80'
                 : isSelected
-                  ? 'bg-primary-soft/45'
-                  : 'bg-surface hover:bg-surface-subtle';
+                  ? 'bg-primary-soft/50'
+                  : 'bg-white/60 hover:bg-white/95';
 
               const stickyCellBg = isOpen
                 ? 'bg-[#DCE8F5]'
                 : isSelected
                   ? 'bg-[#EAF1FA]'
-                  : 'bg-surface group-hover/row:bg-surface-subtle';
+                  : 'bg-[#F8FAFD] group-hover/row:bg-white';
 
               return (
                 <ContextMenu key={row.id}>
